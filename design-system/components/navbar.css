@@ -1,0 +1,77 @@
+.samuelbagin .mast {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-sticky);
+  height: var(--nav-height);
+  isolation: isolate;
+}
+.samuelbagin .mast-surface {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--card);
+  border: var(--stroke) solid var(--border);
+  border-radius: 2rem;
+  box-shadow: var(--shadow-panel), 0 5px 14px rgb(15 15 15 / 8%);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .samuelbagin .mast-surface {
+    background: var(--nav-surface);
+    -webkit-backdrop-filter: blur(var(--nav-blur));
+    backdrop-filter: blur(var(--nav-blur));
+  }
+}
+.samuelbagin .mast-inner {
+  position: relative;
+  height: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: max(2.25rem, var(--gutter));
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 3rem);
+}
+.samuelbagin .mast-actions {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.samuelbagin .brand em { font-weight: 400; }
+.samuelbagin .mobile-menu { display: none; }
+.samuelbagin .mast .motion-link { border-radius: var(--radius-field); }
+@media (max-width: 47.99rem) {
+  .samuelbagin .mast-inner { padding-inline: var(--space-6); gap: var(--space-2); }
+  .samuelbagin .desktop-nav, .samuelbagin .mast .motion-link { display: none; }
+  .samuelbagin .mobile-menu { display: block; }
+  .samuelbagin .mobile-menu summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--button-height);
+    padding-inline: var(--space-2);
+    font-size: var(--type-label);
+    cursor: pointer;
+  }
+  .samuelbagin .mobile-menu summary::-webkit-details-marker { display: none; }
+  .samuelbagin .mobile-menu[open] summary svg { transform: rotate(180deg); }
+  .samuelbagin .mobile-menu nav {
+    position: absolute;
+    inset: calc(100% + 4px) var(--space-4) auto;
+    display: grid;
+    gap: 0;
+    padding: var(--space-2) var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: var(--shadow-float);
+  }
+}
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .samuelbagin .mast-surface {
+    background: var(--card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

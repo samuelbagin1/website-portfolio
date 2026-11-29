@@ -1,0 +1,101 @@
+/* Pair with tokens.css on the same .samuelbagin ancestor. */
+.samuelbagin .control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--button-height);
+  border-radius: var(--button-radius);
+  border: var(--stroke) solid transparent;
+  padding: var(--space-2) var(--button-padding);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: var(--type-label);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--duration-state) var(--ease-out), transform var(--duration-press) var(--ease-out);
+}
+.samuelbagin .control:hover {
+  background: var(--primary-hover);
+}
+.samuelbagin .control:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.samuelbagin .control.outline {
+  background: transparent;
+  color: var(--foreground);
+  border-color: var(--control-border);
+}
+.samuelbagin .control.outline:hover {
+  background: var(--accent);
+}
+.samuelbagin .control svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+.samuelbagin .field {
+  display: block;
+  width: 100%;
+  min-height: var(--field-height);
+  padding: .7rem 1rem;
+  color: var(--foreground);
+  background: var(--input);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-field);
+}
+.samuelbagin .field[aria-invalid="true"] {
+  border: 2px solid var(--destructive);
+}
+.samuelbagin .field-help {
+  margin-block: var(--space-2) var(--space-5);
+  font-size: var(--type-label);
+}
+.samuelbagin :is(.control,.field) {
+  box-sizing: border-box;
+  font-family: var(--font-ui);
+}
+.samuelbagin :is(.control,.field):focus-visible {
+  outline: var(--focus-width) solid var(--ring);
+  outline-offset: var(--focus-gap);
+}
+.samuelbagin .control.secondary {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+.samuelbagin .control.secondary:hover {
+  background: var(--secondary-hover);
+}
+.samuelbagin .control.ghost {
+  background: transparent;
+  color: var(--foreground);
+}
+.samuelbagin .control.ghost:hover {
+  background: var(--accent);
+}
+.samuelbagin .control.destructive {
+  background: var(--destructive);
+  color: var(--destructive-foreground);
+}
+.samuelbagin .control.destructive:hover {
+  background: var(--destructive-hover);
+}
+.samuelbagin .control.icon {
+  width: var(--button-height);
+  height: var(--button-height);
+  padding: 0;
+}
+.samuelbagin .control:disabled, .samuelbagin .control:disabled:hover {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  border-color: var(--border);
+  transform: none;
+  cursor: default;
+}
+.samuelbagin .field:disabled {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  cursor: default;
+}
+.samuelbagin .field[readonly] {
+  background: var(--muted);
+}
