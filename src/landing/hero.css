@@ -1,0 +1,186 @@
+.particle-hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  color: #f4f2ee;
+}
+
+.particle-hero::before {
+  position: absolute;
+  inset: var(--edge);
+  transform: scale(var(--hero-panel-scale, 1));
+  border-radius: clamp(22px, 3vw, 52px);
+  background: radial-gradient(ellipse at 50% 52%, #212121 0%, #171717 58%, #141414 100%);
+  content: '';
+}
+
+.particle-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--ink);
+  opacity: var(--hero-darkness, 1);
+  content: '';
+}
+
+.particle-hero__title {
+  position: absolute;
+  z-index: 0;
+  top: 25%;
+  inset-inline: 4%;
+  display: flex;
+  justify-content: center;
+  gap: .19em;
+  margin: 0;
+  font: 400 clamp(54px, 10vw, 156px)/.95 var(--serif);
+  white-space: nowrap;
+  text-align: center;
+}
+
+.particle-hero__title span {
+  display: block;
+}
+
+.particle-hero--title-ready .particle-hero__title {
+  color: transparent;
+}
+
+.particle-hero__hands {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  width: 100%;
+  height: min(52svh, calc(100vw * 300 / 840));
+  transform: translateX(-50%);
+  overflow: hidden;
+}
+
+.particle-hero__hands img {
+  position: absolute;
+  width: 100%;
+  height: 224%;
+  top: -64%;
+  max-width: none;
+  filter: grayscale(1) brightness(.65);
+  mask-image: radial-gradient(ellipse 53% 25% at 50% 55%, #000 20%, transparent 100%);
+}
+
+.particle-hero--hands-ready .particle-hero__hands img {
+  visibility: hidden;
+}
+
+.particle-hero__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.particle-hero__copy {
+  position: absolute;
+  inset-inline: 16px;
+  bottom: clamp(24px, 7svh, 68px);
+  display: flex;
+  justify-content: center;
+}
+
+.particle-hero__caption {
+  position: absolute;
+  z-index: 1;
+  top: 54%;
+  left: 56%;
+  right: var(--editorial-gutter);
+  max-width: 19ch;
+  margin: 0;
+  color: var(--ink);
+  font: 400 clamp(29px, 3.6vw, 58px)/1.05 var(--serif);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  opacity: var(--orb-caption, 0);
+  transform: translateY(calc((1 - var(--orb-caption, 0)) * 16px));
+  pointer-events: none;
+}
+
+.particle-hero__link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 17px;
+
+  font-size: .85rem;
+  transition: opacity 180ms ease;
+}
+
+.particle-hero__link:hover {
+  opacity: .75;
+}
+
+.particle-hero__link svg {
+  animation: explore-arrow 2.5s ease-in-out infinite;
+}
+
+@keyframes explore-arrow {
+  0%, 100% { transform: translateY(-3px); }
+  50% { transform: translateY(3px); }
+}
+
+@media (max-width: 640px) {
+  .particle-hero__caption {
+    left: 52%;
+    right: max(14px, var(--editorial-gutter));
+    font-size: clamp(23px, 5.5vw, 32px);
+  }
+
+  .particle-hero__title {
+    top: 27%;
+    flex-direction: column;
+    gap: 0;
+    font-size: clamp(54px, 13vw, 84px);
+  }
+
+  .particle-hero__hands {
+    top: 51%;
+    width: 116%;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .particle-hero__title {
+    top: 21%;
+    flex-direction: row;
+    gap: .19em;
+    font-size: clamp(41px, 14svh, 92px);
+  }
+
+  .particle-hero__hands {
+    top: 43%;
+    width: min(100%, 205svh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particle-hero__caption {
+    top: clamp(72px, 13svh, 116px);
+    inset-inline: var(--editorial-gutter);
+    max-width: 50ch;
+    margin-inline: auto;
+    color: var(--paper);
+    font: inherit;
+    letter-spacing: normal;
+    text-align: center;
+    opacity: 1;
+    transform: none;
+  }
+
+  .particle-hero__link {
+    transition: none;
+  }
+
+  .particle-hero__link svg { animation: none; }
+}

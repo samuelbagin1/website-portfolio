@@ -11,6 +11,17 @@
 | `main.jsx` and `specimen.css` | The reference site, its layout, gallery, lab and theme toggle. |
 | `package-lock.json` | Exact dependency graph for the isolated React 19 specimen. |
 
+### Homepage implementations
+
+| Pattern | Source |
+| --- | --- |
+| Homepage layout, featured project and photography | [App.js](../src/App.js) and [home.css](../src/landing/home.css) |
+| Scroll-scrubbed hero and editorial particles | [ParticleHands.jsx](../src/landing/ParticleHands.jsx) and [hero.css](../src/landing/hero.css) |
+| Photo field and paired video previews | [GalleryDither.jsx](../src/landing/GalleryDither.jsx) and [HomeReel.jsx](../src/landing/HomeReel.jsx) |
+| Footer and progressive 3D enhancement | [HomeFooter.jsx](../src/landing/HomeFooter.jsx), [EaglePanorama.jsx](../src/landing/EaglePanorama.jsx) and [eagleDepth.js](../src/landing/eagleDepth.js) |
+
+Run the homepage and the isolated specimen as separate checks. On the homepage, test the particle sequence going down and back up, verify that each card’s link stays reachable, and inspect the gallery and footer with reduced motion enabled. In the specimen, confirm the expanded pattern catalogue works by keyboard and that the navbar docks flush at both viewport edges.
+
 ### Theme an existing portfolio component
 
 The portfolio uses Tailwind 3 and its colour utilities already read CSS variables such as `var(--primary)`. The system supplies complete CSS colours. Both the tokens and control recipes work with React 18. For a production CRA route, place the files you adopt under `src/` so the CRA source boundary can resolve them. Adjust the relative component and font paths to their new locations. For the font stylesheet, install the Fontsource dependency in the consuming package or serve its licensed font files locally.

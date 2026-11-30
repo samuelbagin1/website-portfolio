@@ -49,7 +49,15 @@ For live feedback, announce the result once. If validation moves focus to a fiel
 
 ## Portfolio patterns
 
-**Project index.** A featured project provides the image and primary destination. Follow it with a consistent grid or thumbnail rows. The minimum entry contains title, discipline and year. If filters produce zero results, retain the chosen filters and offer “Clear filters”. Keep keyboard and visual order aligned at every width.
+**Featured project.** Lead with uncropped 16:9 artwork in a 16 px frame. Keep the title, summary and a concrete outcome in live text beneath the artwork. Use two columns on wide screens and stack them below 640 px. Centre one outlined capsule below the details. Make the whole card a single link, with the capsule as its visual action. The particle border sits 12 px outside the card. [Homepage implementation](../src/App.js)
+
+**Preview reel.** Pair two equally sized 16:9 videos edge to edge inside one 18 px frame. Stack them below 640 px. Each clip links to its destination and has a named link and a trailing arrow. Decorative previews loop silently and inline when motion is enabled. Reserve the frame and provide poster art for reduced motion and unavailable playback. [Reel implementation](../src/landing/HomeReel.jsx)
+
+**Photography.** Give the lead photograph a full-width frame with shallow scroll parallax. Place the collage below it above a decorative dither field. Keep the gallery at full opacity on exit and keep canvases outside the photo links’ hit targets. [Dither implementation](../src/landing/GalleryDither.jsx)
+
+**Footer panorama.** Place the home signature and grouped links above a dark, bottom-aligned image. Preserve a clear reading surface across the brand and navigation columns. The mobile layout puts the two link groups side by side and hides the tagline. Render the original panorama when 3D or motion is unavailable. [Footer implementation](../src/landing/HomeFooter.jsx)
+
+**Project index.** Follow the lead project with a consistent grid or thumbnail rows. The minimum entry contains title, discipline and year. If filters produce zero results, retain the chosen filters and offer “Clear filters”. Keep keyboard and visual order aligned at every width.
 
 **Case study.** Order the page as project title, role/year, overview, hero media, process, outcome and next project. Use the serif face for the title and Satoshi for metadata and prose. Keep important image labels selectable. A comparison or detail shot gets its own caption. Provide playback controls and captions or transcripts when the media needs them.
 

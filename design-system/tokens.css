@@ -89,7 +89,8 @@
   --duration-panel: 260ms;
   --ease-out: cubic-bezier(.2,.7,.2,1);
   --layer-sticky: 10;
-  --nav-height: 4rem;
+  --nav-height: 61px;
+  --nav-docked-height: 65px;
   --nav-surface: color-mix(in srgb, var(--card) 84%, transparent);
   --nav-blur: 16px;
   --layer-overlay: 40;
