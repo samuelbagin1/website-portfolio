@@ -4,7 +4,7 @@
 
 | Entry | Scope |
 | --- | --- |
-| `tokens.css` | CSS custom properties scoped to a `.samuelbagin` element. Set `data-theme="dark"` on that same element to switch themes. |
+| [Shared tokens](../src/design-system/tokens.css) | CSS custom properties scoped to a `.samuelbagin` element. The app and specimen import the same source. Set `data-theme="dark"` on that same element to switch themes. |
 | `fonts.css` | Satoshi from the portfolio assets and Instrument Serif from the specimen’s local dependency. Includes Latin and Latin Extended for Instrument Serif. |
 | `controls.css` | Button variants, visible focus, field and validation styles for reuse outside the guide. |
 | `components/Action.jsx` | Forwards props and ref to the portfolio’s shadcn Button. Supports default, secondary, outline, ghost, destructive and icon actions. |

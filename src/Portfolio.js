@@ -1,55 +1,62 @@
-import React, { useEffect } from 'react'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
-import { Link } from 'react-router-dom'
-import GradientText from './components/GradientText'
-import Seo, { createWebPageSchema } from './components/Seo'
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+import Seo, { createWebPageSchema } from './components/Seo';
+import SitePage, { PageIntro } from './components/SitePage';
 
-const PORTFOLIO_DESCRIPTION = "Explore AI, data engineering, web development, photography, video, and graphic design work by Samuel Bagin.";
+const description = 'Explore AI, data engineering, web development, photography, video, and graphic design work by Samuel Bagin.';
+const schema = createWebPageSchema({ path: '/portfolio', name: 'Samuel Bagin Portfolio', description, type: 'CollectionPage' });
 
-function Portfolio() {
-  const portfolioSchema = React.useMemo(
-    () => createWebPageSchema({
-      path: "/portfolio",
-      name: "Samuel Bagin Portfolio",
-      description: PORTFOLIO_DESCRIPTION,
-      type: "CollectionPage",
-    }),
-    []
-  );
+const categories = [
+  {
+    title: 'Development',
+    detail: 'AI, data, and web projects',
+    slug: 'develop',
+    image: 'https://res.cloudinary.com/dqktedlja/image/upload/v1783868199/develop/073a925e6dee48ec8f1ed3600_gspkq8.webp',
+  },
+  {
+    title: 'Photography',
+    detail: 'Places, people, and the natural world',
+    slug: 'photo',
+    image: 'https://res.cloudinary.com/dqktedlja/image/upload/v1751052585/test/f15eef31795b4e26bfb626803_tadpfx.webp',
+  },
+  {
+    title: 'Video',
+    detail: 'Film, editing, and motion',
+    slug: 'video',
+    image: 'https://res.cloudinary.com/dqktedlja/video/upload/so_1/v1751067722/jdhgdjkg_stdrr0.jpg',
+  },
+  {
+    title: 'Graphic design',
+    detail: 'Selected visual work',
+    slug: 'graphic',
+  },
+];
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
+export default function Portfolio() {
   return (
-    <div>
-      <Seo
-        title="Portfolio | Samuel Bagin"
-        description={PORTFOLIO_DESCRIPTION}
-        path="/portfolio"
-        schema={portfolioSchema}
-      />
-      <Navbar />
-      <main className='min-h-svh w-full justify-center items-center flex bg-[#000000] px-4 pb-12 pt-28'>
-        <div className='w-3/4'>
-          <header className="mb-8 max-w-2xl text-[#FEFEFA]">
-            <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Portfolio</h1>
-            <p className="mt-3 text-sm font-normal leading-6 text-zinc-400 md:text-base">
-              Selected AI, data, web development, photography, video, and graphic design work.
-            </p>
-          </header>
-          <nav aria-label="Portfolio categories" className='grid min-h-[55vh] items-center font-bold text-6xl md:text-9xl'>
-          <Link to='/portfolio/photo' className='ease-in duration-150 hover:opacity-70 hover:translate-x-1 '><GradientText className='from-[#36FFC3] to-[#070722]'>Photo</GradientText></Link>
-          <Link to='/portfolio/video' className='ease-in duration-150 hover:opacity-70 hover:translate-x-1'><GradientText className='from-[#13CDD8] to-[#101D51]'>Video</GradientText></Link>
-          <Link to='/portfolio/graphic' className='ease-in duration-150 hover:opacity-70 hover:translate-x-1'><GradientText className='from-[#FF2941] to-[#191051]'>Graphic</GradientText></Link>
-          <Link to='/portfolio/develop' className='ease-in duration-150 hover:opacity-70 hover:translate-x-1'><GradientText className='from-[#C64BFF] to-[#00008B]'>Develop</GradientText></Link>
-          </nav>
-        </div>
-      </main>
-      <Footer />
-    </div>
-  )
-}
+    <SitePage seo={<Seo title="Portfolio | Samuel Bagin" description={description} path="/portfolio" schema={schema} />}>
+      <PageIntro title="Portfolio">
+        <p>Selected AI and web projects, photographs, films, and graphic design.</p>
+      </PageIntro>
 
-export default Portfolio
+      <nav className="editorial-category-grid" aria-label="Portfolio categories">
+        {categories.map(({ title, detail, slug, image }) => (
+          <Link className="editorial-category" to={`/portfolio/${slug}`} key={slug}>
+            <div className={`editorial-media category-image category-${slug}`} aria-hidden="true">
+              {image ? <img src={image} alt="" decoding="async" loading={slug === 'develop' ? 'eager' : 'lazy'} /> : (
+                <span className="category-type"><span>Graphic</span><em>design</em></span>
+              )}
+            </div>
+            <div className="editorial-category-caption">
+              <div>
+                <h2>{title}</h2>
+                <p>{detail}</p>
+              </div>
+              <span className="editorial-arrow"><ArrowUpRight aria-hidden="true" size={19} /></span>
+            </div>
+          </Link>
+        ))}
+      </nav>
+    </SitePage>
+  );
+}

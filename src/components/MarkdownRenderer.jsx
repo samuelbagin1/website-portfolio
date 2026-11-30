@@ -1,6 +1,6 @@
 import React from "react";
 import Markdown from "markdown-to-jsx";
-import { validateAndScopeMarkdownCss } from "../lib/markdownTheme";
+import { resolveMarkdownTheme } from "../lib/markdownTheme";
 import { cn } from "../lib/utils";
 
 function SafeLink({ href = "", children, ...props }) {
@@ -25,12 +25,15 @@ function SafeImage({ src = "", alt = "", ...props }) {
 }
 
 export default function MarkdownRenderer({ children = "", css, className }) {
-  const { scopedCss } = validateAndScopeMarkdownCss(css);
+  const { scopedCss, custom } = resolveMarkdownTheme(css);
 
   return (
     <>
       {scopedCss && <style>{scopedCss}</style>}
-      <div className={cn("develop-markdown", className)}>
+      <div
+        className={cn("develop-markdown", custom && "samuelbagin develop-markdown-custom", className)}
+        data-theme={custom ? "dark" : undefined}
+      >
         <Markdown
           options={{
             disableParsingRawHTML: true,

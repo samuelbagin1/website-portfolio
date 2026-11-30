@@ -1,6 +1,6 @@
 import { API_URL, authorizationHeaders, getApiError } from "./api";
 
-export const DEFAULT_MARKDOWN_CSS = `h1 { font-size: 2.5rem; line-height: 1.1; margin-bottom: 1.5rem; color: #fefefa; }
+const LEGACY_MARKDOWN_CSS = `h1 { font-size: 2.5rem; line-height: 1.1; margin-bottom: 1.5rem; color: #fefefa; }
 h2 { font-size: 2rem; line-height: 1.2; margin-top: 2.5rem; margin-bottom: 1rem; color: #fefefa; }
 h3 { font-size: 1.5rem; line-height: 1.3; margin-top: 2rem; margin-bottom: 0.75rem; color: #fefefa; }
 p { font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.25rem; color: #d4d4d4; }
@@ -15,6 +15,22 @@ img { max-width: 100%; margin: 2rem auto; border-radius: 0.75rem; }
 table { width: 100%; margin: 1.5rem 0; border-collapse: collapse; }
 th { padding: 0.75rem; border: 1px solid #3f3f46; text-align: left; color: #fefefa; }
 td { padding: 0.75rem; border: 1px solid #3f3f46; color: #d4d4d4; }`;
+
+export const DEFAULT_MARKDOWN_CSS = `h1, h2, h3, h4, h5, h6 { font-family: var(--font-display, Georgia); font-weight: 400; color: var(--foreground); }
+h1 { font-size: 2.75rem; line-height: 1.05; margin-bottom: 1.25rem; }
+h2 { font-size: 2.25rem; line-height: 1.1; margin-top: 2.5rem; margin-bottom: 0.9rem; }
+h3 { font-size: 1.75rem; line-height: 1.2; margin-top: 2rem; margin-bottom: 0.75rem; }
+p { font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem; color: var(--foreground); }
+a { color: var(--foreground); text-decoration: underline; }
+ul { margin-bottom: 1.25rem; padding-left: 1.5rem; list-style-type: disc; }
+ol { margin-bottom: 1.25rem; padding-left: 1.5rem; list-style-type: decimal; }
+li { margin-bottom: 0.5rem; }
+blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 2px solid var(--control-border); color: var(--muted-foreground); }
+pre { margin: 1.5rem 0; padding: 1rem; border-radius: 0.875rem; background-color: var(--secondary); overflow-x: auto; }
+code { font-family: monospace; color: var(--foreground); }
+img { max-width: 100%; margin: 2rem auto; border-radius: 0.875rem; }
+table { width: 100%; margin: 1.5rem 0; border-collapse: collapse; }
+th, td { padding: 0.75rem; border: 1px solid var(--border); text-align: left; }`;
 
 const ALLOWED_TAGS = new Set([
   "h1", "h2", "h3", "h4", "h5", "h6", "p", "a", "ul", "ol", "li",
@@ -113,6 +129,17 @@ export function validateAndScopeMarkdownCss(css = "") {
     scopedCss: scopedRules.join("\n"),
     errors: [...new Set(errors)],
   };
+}
+
+const legacyTheme = validateAndScopeMarkdownCss(LEGACY_MARKDOWN_CSS).css;
+const defaultTheme = validateAndScopeMarkdownCss(DEFAULT_MARKDOWN_CSS);
+
+export function resolveMarkdownTheme(css) {
+  const validated = validateAndScopeMarkdownCss(css);
+  if (validated.errors.length || validated.css === legacyTheme || validated.css === defaultTheme.css) {
+    return { ...defaultTheme, custom: false };
+  }
+  return { ...validated, custom: true };
 }
 
 export async function fetchMarkdownTheme(signal) {

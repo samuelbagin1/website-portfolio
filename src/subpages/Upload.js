@@ -5,6 +5,7 @@ import ImageManager from "../components/ImageManager";
 import ImageUploadForm from "../components/ImageUploadForm";
 import MarkdownThemeEditor from "../components/MarkdownThemeEditor";
 import Seo from "../components/Seo";
+import SitePage, { PageIntro } from "../components/SitePage";
 import { Button } from "../components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs";
 import useMarkdownTheme from "../hooks/useMarkdownTheme";
@@ -48,24 +49,30 @@ export default function Upload() {
     return () => window.clearTimeout(timer);
   }, [session]);
 
-  if (!session) return <>{seo}<AdminLogin onLogin={setSession} /></>;
+  if (!session) {
+    return (
+      <SitePage seo={seo}>
+        <PageIntro label="Content management" title="Admin access" />
+        <AdminLogin onLogin={setSession} />
+      </SitePage>
+    );
+  }
 
   const currentType = CONTENT_TYPES.find((type) => type.id === activeType);
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      {seo}
-      <div className="mx-auto max-w-7xl px-4 py-8 md:px-8">
-        <header className="mb-8 flex flex-col justify-between gap-5 border-b border-border pb-6 sm:flex-row sm:items-center">
-          <div>
-            <div className="mb-2 flex items-center gap-2 text-sm font-medium text-primary">
-              <ShieldCheck size={16} /> Authenticated admin
-            </div>
-            <h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Content management</h1>
-            <p className="mt-2 text-muted-foreground">Upload portfolio entries and control Markdown presentation.</p>
+    <SitePage seo={seo}>
+      <PageIntro title="Content management">
+        <p>Upload portfolio entries and manage the case study typography.</p>
+      </PageIntro>
+
+      <div className="admin-workspace">
+        <div className="admin-toolbar">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <ShieldCheck size={16} aria-hidden="true" /> Authenticated admin
           </div>
-          <Button variant="outline" onClick={logout}><LogOut size={16} /> Logout</Button>
-        </header>
+          <Button variant="outline" onClick={logout}><LogOut size={16} aria-hidden="true" /> Log out</Button>
+        </div>
 
         <Tabs defaultValue="content">
           <TabsList className="mb-6">
@@ -107,6 +114,6 @@ export default function Upload() {
           </TabsContent>
         </Tabs>
       </div>
-    </main>
+    </SitePage>
   );
 }
