@@ -2,6 +2,9 @@
   "name": "portfolio-react",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "26.x"
+  },
   "dependencies": {
     "@apollo/client": "^3.9.4",
     "@radix-ui/react-alert-dialog": "^1.1.16",
