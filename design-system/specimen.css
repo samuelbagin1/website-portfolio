@@ -60,21 +60,12 @@ body:has(> #root > .samuelbagin) {
   text-decoration: none;
 }
 .samuelbagin .brand {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -.055em;
+  display: block;
+  width: clamp(112px, 11vw, 144px);
+  height: auto;
+  filter: brightness(0);
 }
-.samuelbagin .mark {
-  width: 1.35rem;
-  height: 1.55rem;
-  display: inline-block;
-  border: .38rem solid currentColor;
-  border-radius: 64% 41% 59% 43%;
-  transform: rotate(30deg);
-}
+.samuelbagin[data-theme="dark"] .brand { filter: none; }
 .samuelbagin nav {
   display: flex;
   gap: clamp(1rem,3vw,3rem);

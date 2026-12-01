@@ -50,12 +50,17 @@ Use primitive names for swatches and semantic names for interfaces. Ink serves a
 
 Measured solid-colour contrast is 16.98:1 for Ink on Chalk, 6.00:1 for Basalt on Chalk, 13.60:1 for Chalk on Carbon and 8.37:1 for dark-theme supporting text on Carbon. The control border against its field measures 4.35:1 in light mode and 4.76:1 in dark mode. Check the actual composite when a photo or translucent layer sits behind text.
 
+## Signature
+
+Use the portfolio’s [signature artwork](../src/assets/sign%20samuelbagin-white.png) in the navigation and footer. Preserve its 1976 × 339 proportions. Use the original white signature over dark surfaces and a solid dark rendering on light surfaces. A signature that links home needs the accessible name “Samuel Bagin home”.
+
 ## Typography and voice
 
 | Role | Face and weight | Size and leading | Example |
 | --- | --- | --- | --- |
 | Display | Instrument Serif 400, optional italic phrase | 64–136 px fluid, 0.89 leading for short titles | Material language |
 | Section title | Instrument Serif 400 | 36–68 px fluid, 1.03 | Selected work |
+| Homepage section title | Instrument Serif 400 | 46–93 px fluid, 0.98 | Photography |
 | Card title | Satoshi 700 | 18 px, 1.25 | Brushed alloy |
 | Lead | Satoshi 400 | 18–24 px fluid, 1.38 | A one-sentence project introduction |
 | Body | Satoshi 400 | 16 px, 1.55 | Process notes, description, forms |
@@ -85,6 +90,7 @@ Use equal-width tracks with `minmax(0,1fr)` for an index. Reflow a gallery to on
 | --- | --- | --- |
 | Square | 0 | Rules, grid boundaries, diagram plates |
 | Small corner | 8 px | Swatches and small media |
+| Editorial media | 16–18 px | Featured project artwork and paired video reel |
 | Field | 14 px | Inputs and compact panels |
 | Panel | 24 px | Cards and gallery frames |
 | Large frame | 32 px | Feature panel with generous padding |
@@ -108,4 +114,4 @@ Use Lucide outline icons with a consistent stroke, normally 16 px beside a label
 | Material selection | Immediate | Change image, caption and index together |
 | Reduced motion | 0 ms | Preserve the end state and its text |
 
-Use the shared ease-out curve for short transitions. The [GSAP navbar](motion.md) uses a symmetric 180 ms morph between its two resting shapes. Media advances are user-controlled. In a product demonstration, each movement follows a specific action and settles on its outcome.
+Use the shared ease-out curve for short transitions. The specimen navbar uses a symmetric 680 ms GSAP morph. The homepage uses a 740 ms CSS ease-in-out transition between the same two shapes. The [motion guide](motion.md) documents the scroll-led homepage sequence and reduced-motion behavior.

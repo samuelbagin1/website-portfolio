@@ -2,12 +2,13 @@ import React, { useEffect, useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ChevronDown, Moon, Sun } from 'lucide-react'
 import { Button } from '../../src/components/ui/button'
+import signature from '../../src/assets/sign samuelbagin-white.png'
 import './navbar.css'
 
 const sections = ['Foundations', 'Components', 'Patterns']
 
 export function Wordmark() {
-  return <span className="brand"><span className="mark" aria-hidden="true" /><span>samuel<em>bagin</em></span></span>
+  return <img className="brand" src={signature} alt="Samuel Bagin" width="1976" height="339" />
 }
 
 function SectionLinks({ mobile = false }) {
@@ -53,12 +54,12 @@ export function Navbar({ dark, onThemeChange }) {
     media.add({ all: 'all', reduce: '(prefers-reduced-motion: reduce)' }, ({ conditions }) => {
       const bar = header.current
       let docked = window.scrollY >= 24
-      const timeline = gsap.timeline({ paused: true, defaults: { duration: 0.18, ease: 'power2.inOut' } })
+      const timeline = gsap.timeline({ paused: true, defaults: { duration: 0.68, ease: 'power2.inOut' } })
       timeline.fromTo(surface.current, {
-        scaleX: () => 1 - (bar.clientWidth < 640 ? 16 : 32) / bar.clientWidth,
-        borderRadius: 32, y: 8,
-      }, { scaleX: 1, borderRadius: 0, y: 0 }, 0)
-      timeline.fromTo(row.current, { y: 8 }, { y: 0 }, 0)
+        scaleX: () => row.current.offsetWidth / bar.clientWidth,
+        borderRadius: 32, y: 14, borderColor: 'var(--border)', height: () => getComputedStyle(bar).getPropertyValue('--nav-height').trim(),
+      }, { scaleX: 1, borderRadius: 0, y: 0, borderColor: 'transparent', height: () => getComputedStyle(bar).getPropertyValue('--nav-docked-height').trim() }, 0)
+      timeline.fromTo(row.current, { y: 14, height: () => getComputedStyle(bar).getPropertyValue('--nav-height').trim() }, { y: 0, height: () => getComputedStyle(bar).getPropertyValue('--nav-docked-height').trim() }, 0)
 
       function settle() {
         timeline.invalidate().progress(docked ? 1 : 0).pause()

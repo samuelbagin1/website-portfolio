@@ -1,11 +1,11 @@
 # Motion guide
 
-The navigation shows the system’s motion rules in use. At the top of the page, the glass bar floats 8 px above its docked position and has rounded ends. Scroll down 24 px and it settles into a full-width bar with square corners. Return to 8 px from the top and the pill returns. The gap between thresholds keeps small trackpad movements from repeatedly switching states. [Navbar visual reference](https://mcpmarket.com/)
+The navigation shows the system’s motion rules in use. At the top of the page, the glass bar floats 14 px above its docked position and has rounded ends. Scroll down 24 px and it settles into a full-width bar with square corners. Return to 8 px from the top and the pill returns. The gap between thresholds keeps small trackpad movements from repeatedly switching states. [Navbar visual reference](https://mcpmarket.com/)
 
 ## Building the navbar with GSAP
 
-1. **Define the transition with animate.** The navbar changes shape to show that it has docked. Use one 180 ms morph with GSAP’s power2.inOut ease. Keep the text at its reading size, the hit targets active and the viewport position under the reader’s control. The desktop pill has a 16 px inset per side, the compact pill 8 px. [Animate](https://aiforui.dev/skills/animate)
-2. **Coordinate the parts with choreograph.** Put the glass surface and the row of links on one paused timeline. At time zero, begin widening the surface and moving both layers up 8 px. Only the surface changes corner radius. The links move as a group and stay sharp. A reversal partway through plays back from the current frame. [Choreograph](https://aiforui.dev/skills/choreograph)
+1. **Define the transition with animate.** The navbar changes shape to show that it has docked. Use a 680 ms morph with GSAP’s power2.inOut ease. The homepage’s CSS transition uses 740 ms with ease-in-out. Keep the text at its reading size, the hit targets active and the viewport position under the reader’s control. The pill is 61 px tall and spans 85% of the dynamic viewport width. The docked bar is 65 px tall and spans the full width. [Animate](https://aiforui.dev/skills/animate)
+2. **Coordinate the parts with choreograph.** Put the glass surface and the row of links on one paused timeline. At time zero, begin widening the surface and moving both layers up 14 px. Only the surface changes corner radius. The links move as a group and stay sharp. A reversal partway through plays back from the current frame. [Choreograph](https://aiforui.dev/skills/choreograph)
 3. **Measure with animation-performance.** Keep the blur fixed at 16 px. Scale the decorative layer horizontally and translate the row so the surrounding content keeps its layout. Radius still needs painting and the backdrop can be expensive over moving content. In DevTools, record a threshold crossing under CPU throttling, inspect Layout, Paint and dropped frames, then repeat with backdrop blur disabled to isolate its cost. Compare against a frame budget of roughly 16.7 ms at 60 Hz or 8.3 ms at 120 Hz. [Animation performance](https://aiforui.dev/skills/animation-performance)
 4. **Test the result with review-animations.** Scroll down, reverse before the transition finishes, then jump directly to an anchored section. Check for a flash, a reset to the start or a heading hidden behind the bar. Repeat with reduced motion, dark mode and the mobile menu open. With reduced motion the end state is applied immediately. Check keyboard focus and verify the text stays readable over light and dark imagery. [Review animations](https://aiforui.dev/skills/review-animations)
 
@@ -14,13 +14,13 @@ The timeline below shows the two tracks. In the component, the floating scale is
 ```js
 const dock = gsap.timeline({
   paused: true,
-  defaults: { duration: 0.18, ease: 'power2.inOut' },
+  defaults: { duration: 0.68, ease: 'power2.inOut' },
 })
 
 dock.fromTo(surface,
-  { scaleX: floatingScale, y: 8, borderRadius: 32 },
+  { scaleX: floatingScale, y: 14, borderRadius: 32 },
   { scaleX: 1, y: 0, borderRadius: 0 }, 0)
-dock.fromTo(contentRow, { y: 8 }, { y: 0 }, 0)
+dock.fromTo(contentRow, { y: 14 }, { y: 0 }, 0)
 
 function showDockedState(docked, reducedMotion) {
   if (reducedMotion) dock.progress(docked ? 1 : 0).pause()
@@ -28,6 +28,19 @@ function showDockedState(docked, reducedMotion) {
   else dock.reverse()
 }
 ```
+
+## Homepage motion
+
+| Moment | Behavior |
+| --- | --- |
+| Opening hero | Dithered hands and type share a dark stage. The title stays level while its particles shimmer. The panel follows scroll until 75% scale, then finishes closing in 520 ms. |
+| Orb and portrait | The hands and title gather into one orb. The background gradually lifts to paper as the orb moves left and the caption appears. The orb contracts before releasing particles toward the portrait. |
+| Featured project | The portrait halo contracts into a single moving cluster. It arrives at the top centre of the card and spreads in both directions along the rounded perimeter. |
+| Between cards | Keep changing outlines attached to their own card edges. At most one centred grayscale stream pours between the project, reel and sunset. Its 20% opacity setting keeps it secondary to the work. |
+| Photography | Disperse a faint orange field near the sunset. Let warm grains fall from the lower image edge and dissolve into the dither behind the collage. Keep the photo foreground opaque. |
+| Eagle footer | Load the Three.js depth mesh when it enters view. The whole wings flex while the landscape remains nearly still. Use the original panorama when motion is reduced or WebGL is unavailable. |
+
+Use the shared Chalk surface across the hero and biography so the light transition has no seam. Drive the main sequence from scroll position so it reverses. Ease changes to active media and keep timed fades short enough to finish after the reader pauses. Suspend the gallery and eagle render loops offscreen. With reduced motion, show the portrait, caption, poster images, static gallery dither and eagle artwork in ordinary document flow.
 
 ## Using Emil Kowalski’s skills
 

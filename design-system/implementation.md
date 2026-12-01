@@ -4,12 +4,23 @@
 
 | Entry | Scope |
 | --- | --- |
-| `tokens.css` | CSS custom properties scoped to a `.samuelbagin` element. Set `data-theme="dark"` on that same element to switch themes. |
+| [Shared tokens](../src/design-system/tokens.css) | CSS custom properties scoped to a `.samuelbagin` element. The app and specimen import the same source. Set `data-theme="dark"` on that same element to switch themes. |
 | `fonts.css` | Satoshi from the portfolio assets and Instrument Serif from the specimen’s local dependency. Includes Latin and Latin Extended for Instrument Serif. |
 | `controls.css` | Button variants, visible focus, field and validation styles for reuse outside the guide. |
 | `components/Action.jsx` | Forwards props and ref to the portfolio’s shadcn Button. Supports default, secondary, outline, ghost, destructive and icon actions. |
 | `main.jsx` and `specimen.css` | The reference site, its layout, gallery, lab and theme toggle. |
 | `package-lock.json` | Exact dependency graph for the isolated React 19 specimen. |
+
+### Homepage implementations
+
+| Pattern | Source |
+| --- | --- |
+| Homepage layout, featured project and photography | [App.js](../src/App.js) and [home.css](../src/landing/home.css) |
+| Scroll-scrubbed hero and editorial particles | [ParticleHands.jsx](../src/landing/ParticleHands.jsx) and [hero.css](../src/landing/hero.css) |
+| Photo field and paired video previews | [GalleryDither.jsx](../src/landing/GalleryDither.jsx) and [HomeReel.jsx](../src/landing/HomeReel.jsx) |
+| Footer and progressive 3D enhancement | [HomeFooter.jsx](../src/landing/HomeFooter.jsx), [EaglePanorama.jsx](../src/landing/EaglePanorama.jsx) and [eagleDepth.js](../src/landing/eagleDepth.js) |
+
+Run the homepage and the isolated specimen as separate checks. On the homepage, test the particle sequence going down and back up, verify that each card’s link stays reachable, and inspect the gallery and footer with reduced motion enabled. In the specimen, confirm the expanded pattern catalogue works by keyboard and that the navbar docks flush at both viewport edges.
 
 ### Theme an existing portfolio component
 

@@ -1,0 +1,23 @@
+.site-top {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.site-navbar {
+  --paper: #f3f1ec;
+  --ink: #0f0f0f;
+  z-index: 40;
+  color: var(--paper);
+  font: 400 1rem/1.5 Satoshi, sans-serif;
+}
+
+.site-navbar a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.site-navbar .home-pill:focus-visible { outline-color: var(--paper); }
+.site-navbar nav a[aria-current="page"] { font-weight: 700; }

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { DEFAULT_MARKDOWN_CSS, fetchMarkdownTheme, validateAndScopeMarkdownCss } from "../lib/markdownTheme";
+import { DEFAULT_MARKDOWN_CSS, fetchMarkdownTheme, resolveMarkdownTheme } from "../lib/markdownTheme";
 
 export default function useMarkdownTheme() {
   const [css, setCss] = useState(DEFAULT_MARKDOWN_CSS);
@@ -10,13 +10,14 @@ export default function useMarkdownTheme() {
 
     fetchMarkdownTheme(controller.signal)
       .then((remoteCss) => {
-        const validation = validateAndScopeMarkdownCss(remoteCss);
-        setCss(validation.errors.length ? DEFAULT_MARKDOWN_CSS : validation.css);
+        if (!controller.signal.aborted) setCss(resolveMarkdownTheme(remoteCss).css);
       })
       .catch((error) => {
         if (error.name !== "AbortError") setCss(DEFAULT_MARKDOWN_CSS);
       })
-      .finally(() => setLoading(false));
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
 
     return () => controller.abort();
   }, []);
