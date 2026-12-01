@@ -71,6 +71,10 @@ export function mountEagleDepth(surface, canvas, image) {
   const geometry = makeRelief();
   const texture = new THREE.Texture(image);
   texture.colorSpace = THREE.SRGBColorSpace;
+  // The responsive poster can display wider than its source. Use one texture level
+  // so WebGL allocates from the source dimensions without a mismatched mip chain.
+  texture.generateMipmaps = false;
+  texture.minFilter = THREE.LinearFilter;
   texture.needsUpdate = true;
   const material = new THREE.MeshBasicMaterial({ map: texture, toneMapped: false });
   const time = { value: 0 };

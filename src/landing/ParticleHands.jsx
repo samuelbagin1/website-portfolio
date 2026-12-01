@@ -438,7 +438,7 @@ export function LandingHero({ overlay }) {
     }
 
     function draw(time = 0) {
-      if (!width || !height) return;
+      if (disposed || !width || !height) return;
       const progress = playhead.progress;
       const context = animated ? moving : still;
       const viewportHeight = overlayElement.height / pixelRatio;
@@ -583,6 +583,7 @@ export function LandingHero({ overlay }) {
     }
 
     function scheduleRebuild() {
+      if (disposed) return;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(rebuild);
     }
@@ -624,6 +625,7 @@ export function LandingHero({ overlay }) {
       });
       return () => {
         gsap.ticker.remove(tick);
+        if (disposed) return;
         animated = false;
         playhead.progress = 0;
         panel.closure = 0;
@@ -633,11 +635,11 @@ export function LandingHero({ overlay }) {
     });
 
     return () => {
-      motion.revert();
       disposed = true;
       observer.disconnect();
       image.onload = null;
       cancelAnimationFrame(frame);
+      motion.revert();
     };
   }, [overlay]);
 
