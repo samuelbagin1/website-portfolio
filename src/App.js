@@ -10,6 +10,7 @@ import LandingHero from './landing/LandingHero';
 import HomeFooter from './landing/HomeFooter';
 import HomeReel from './landing/HomeReel';
 import GalleryDither from './landing/GalleryDither';
+import useBrowserColor from './hooks/useBrowserColor';
 import signature from './assets/sign samuelbagin-white.png';
 import './landing/home.css';
 
@@ -70,6 +71,8 @@ export default function App() {
   const contentRef = useRef(null);
   const [docked, setDocked] = useState(() => window.scrollY > 24);
   const [desktopFeed, setDesktopFeed] = useState(() => window.matchMedia('(min-width: 1024px)').matches);
+
+  useBrowserColor('#0f0f0f');
 
   useLayoutEffect(() => {
     const motion = gsap.matchMedia();

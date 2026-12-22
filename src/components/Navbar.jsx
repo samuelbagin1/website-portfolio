@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import useBrowserColor from '../hooks/useBrowserColor';
 import signature from '../assets/sign samuelbagin-white.png';
 import '../landing/home.css';
 import './site-navbar.css';
 
 export default function Navbar() {
   const [docked, setDocked] = useState(() => window.scrollY > 24);
+
+  // Paper at the top. Once docked, the bar's own colour, which also suits the dark footer.
+  useBrowserColor(docked ? '#3e3d3c' : '#f3f1ec');
 
   useEffect(() => {
     const updateDocked = () => setDocked(window.scrollY > 24);

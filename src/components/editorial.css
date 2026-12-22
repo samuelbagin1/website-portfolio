@@ -10,7 +10,7 @@
 }
 
 .editorial-main {
-  width: min(100% - var(--page-gutter) * 2, 68rem);
+  width: min(100% - max(var(--page-gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)) * 2, 68rem);
   margin-inline: auto;
   min-height: 85svh;
   padding-block: clamp(8rem, 13vw, 12rem) clamp(6rem, 12vw, 11rem);
@@ -117,7 +117,10 @@
   transition: background-color 180ms ease;
 }
 
-.editorial-channel:hover { background: var(--secondary); }
+@media (hover: hover) and (pointer: fine) {
+  .editorial-channel:hover { background: var(--secondary); }
+}
+.editorial-channel:active { background: var(--secondary); }
 .editorial-channel-icon { width: 1.125rem; height: 1.125rem; }
 .editorial-channel-text { display: grid; }
 .editorial-channel-text > span,
@@ -162,7 +165,13 @@
   transition: transform 400ms cubic-bezier(.2, .7, .2, 1), opacity 240ms ease-out;
 }
 
-.editorial-category:hover img { transform: scale(1.035); }
+@media (hover: hover) and (pointer: fine) {
+  .editorial-category:hover img { transform: scale(1.035); }
+}
+
+/* The press answers the finger at once, on every card that opens something. */
+:is(.editorial-category, .editorial-gallery-media) { transition: transform 160ms cubic-bezier(.23, 1, .32, 1); }
+:is(.editorial-category, .editorial-gallery-media):active { transform: scale(.985); }
 
 .category-graphic {
   display: grid;
@@ -260,9 +269,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .editorial-main :is(.editorial-category img, .editorial-channel) {
+  .editorial-main :is(.editorial-category, .editorial-category img, .editorial-channel, .editorial-gallery-media) {
     transition: none;
   }
+
+  :is(.editorial-category, .editorial-gallery-media):active { transform: none; }
 
   .editorial-category:hover img { transform: none; }
 }
@@ -316,6 +327,7 @@
   padding: clamp(1rem, 5vw, 4rem);
   background: transparent;
   color: var(--chalk);
+  overscroll-behavior: contain;
 }
 
 .editorial-lightbox[open] {
@@ -326,8 +338,8 @@
 .editorial-lightbox::backdrop { background: rgb(15 15 15 / 94%); }
 
 .editorial-lightbox-close {
-  top: 1rem;
-  right: 1rem;
+  top: max(1rem, env(safe-area-inset-top, 0px));
+  right: max(1rem, env(safe-area-inset-right, 0px));
 }
 
 .editorial-main .editorial-lightbox-close:focus-visible {
@@ -369,7 +381,7 @@
 }
 
 /* Tables keep whole words and scroll on their own instead of squeezing columns. */
-.markdown-table { overflow-x: auto; }
+.markdown-table { overflow-x: auto; overscroll-behavior-x: contain; }
 .markdown-table :is(td, th) { overflow-wrap: normal; }
 
 .develop-markdown-custom {

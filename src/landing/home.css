@@ -27,7 +27,7 @@
   --ink: #0f0f0f;
   --edge: clamp(8px, 1.35vw, 24px);
   --serif: 'Home Instrument Serif', 'Instrument Serif Fallback', 'Instrument Serif Fallback Android', Georgia, serif;
-  --editorial-gutter: clamp(20px, 7vw, 120px);
+  --editorial-gutter: max(clamp(20px, 7vw, 120px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --editorial-width: 68rem;
   --editorial-space: clamp(106px, 14vw, 216px);
   font: 400 1rem/1.5 Satoshi, 'Satoshi Fallback', sans-serif;
@@ -75,6 +75,7 @@
   top: 0;
   inset-inline: 0;
   height: 65px;
+  padding-inline: max(clamp(13px, 2vw, 28px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   box-shadow: none;
   border-radius: 0;
 }
@@ -115,7 +116,12 @@
   visibility: hidden;
 }
 
-.home-nav nav a:hover { text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) {
+  .home-nav nav a:hover { text-decoration: underline; }
+}
+
+.home-nav a { transition: opacity 120ms ease-out; -webkit-touch-callout: none; }
+.home-nav a:active { opacity: .6; }
 
 .home-nav .home-pill {
   min-height: 34px;
@@ -398,6 +404,10 @@
   .project-feature-action { justify-self: start; margin-inline-start: -18px; }
   .home-films { margin-top: 64px; }
   .home-sunset { height: clamp(280px, 52svh, 490px); }
+}
+
+@media (max-width: 340px) {
+  .home-brand img { width: 72px; }
 }
 
 /* Phones on their side are wide, but too short for the desktop sizes. */
