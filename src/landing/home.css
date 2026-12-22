@@ -345,16 +345,40 @@
 }
 
 @media (max-width: 640px) {
-  .home-nav {
-    top: 10px;
+  .samuel-home {
+    --editorial-gutter: 1.375rem;
+    --editorial-space: 88px;
   }
 
-  .home-brand img { width: clamp(84px, 27vw, 104px); }
-  .home-nav nav { gap: clamp(6px, 2.7vw, 16px); font-size: .8125rem; }
-  .home-nav .home-pill { padding-inline: 10px; }
-  .home-bio { align-items: flex-start; }
+  .home-nav {
+    top: 10px;
+    inset-inline: calc((100% - 92dvw) / 2);
+  }
+
+  .home-brand img { width: clamp(78px, 25.5vw, 104px); }
+  .home-nav nav { gap: clamp(8px, 3.1vw, 16px); font-size: clamp(.875rem, 3.85vw, .9375rem); }
+  .home-nav .home-pill { min-height: 40px; padding-inline: clamp(10px, 3.4vw, 14px); }
+
+  .home-editorial h2 { font-size: clamp(32px, 9.4vw, 40px); }
+
+  /* The portrait sits above the text, inset so its particle ring stays on screen. */
+  .home-bio { flex-direction: column; align-items: flex-start; gap: 36px; }
+  .home-portrait { width: 116px; margin-inline-start: 28px; }
+  .home-bio p { margin-top: 12px; }
+
+  .project-feature { margin-top: 32px; }
   .project-feature-details, .home-films { grid-template-columns: 1fr; }
+  .project-feature-details { gap: 16px; }
+  .project-feature h3 { max-width: none; font-size: clamp(25px, 7vw, 30px); line-height: 1.05; }
+  .project-feature-action { justify-self: start; margin-inline-start: -18px; }
+  .home-films { margin-top: 64px; }
   .home-sunset { height: clamp(280px, 52svh, 490px); }
+}
+
+/* Phones on their side are wide, but too short for the desktop sizes. */
+@media (max-height: 500px) and (pointer: coarse) {
+  .home-editorial h2 { font-size: 38px; }
+  .project-feature h3 { font-size: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

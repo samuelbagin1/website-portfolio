@@ -82,6 +82,8 @@ Spacing steps are 4, 8, 12, 16, 20, 24, 32, 48, 64 and 96 px at a 16 px root. Us
 | 640–959 px | Two-part hero and typography pair, single-column labs | Let captions wrap. Keep form controls and messages together. |
 | 960 px and above | Two-part hero, six swatches, two-column labs | Give most of the row to the interactive content. |
 
+Portfolio pages on phones (640 px and below) use a 22 px gutter, 16 px body text, 15–16 px for links and labels, page titles of about 42 px and section titles of about 27 px (37 px on the homepage). Phones on their side keep these sizes. Links and buttons keep a target of at least 40 px, normally 44 px. Case study text overrides the sizes stored in the Markdown theme.
+
 Use equal-width tracks with `minmax(0,1fr)` for an index. Reflow a gallery to one column when its titles and actions collide. Let case-study media span the wide grid and keep prose on the narrower measure. Size form panels to their content so errors and translated copy can wrap.
 
 ## Shape, borders and depth

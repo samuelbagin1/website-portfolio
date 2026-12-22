@@ -127,7 +127,7 @@
     top: 74%;
     inset-inline: var(--editorial-gutter);
     margin-inline: auto;
-    font-size: clamp(27px, 7.6vw, 36px);
+    font-size: clamp(25px, 7vw, 34px);
     text-align: center;
   }
 
@@ -135,13 +135,15 @@
     top: 27%;
     flex-direction: column;
     gap: 0;
-    font-size: clamp(54px, 13vw, 84px);
+    font-size: clamp(48px, 15vw, 84px);
   }
 
   .particle-hero__hands {
     top: 51%;
     width: 116%;
   }
+
+  .hero-cue { font-size: 1rem; }
 }
 
 @media (max-height: 540px) and (orientation: landscape) {

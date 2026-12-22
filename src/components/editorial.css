@@ -383,3 +383,56 @@
 @media (max-width: 44rem) {
   .editorial-gallery { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Phones, upright or on their side: calmer headings, larger small print, tighter gaps. */
+@media (max-width: 640px), (max-height: 500px) and (pointer: coarse) {
+  .editorial-page {
+    --page-gutter: 1.375rem;
+    --type-display: clamp(2.25rem, 10.8vw, 2.75rem);
+  }
+
+  .editorial-main { padding-block: 6.5rem 5rem; }
+  .editorial-main h2 { font-size: clamp(1.5rem, 6.9vw, 1.75rem); line-height: 1.08; }
+
+  .editorial-intro { padding-bottom: 1.75rem; margin-bottom: 2rem; }
+  .editorial-intro h1 { line-height: .98; }
+  .editorial-lead { max-width: none; font-size: 1rem; }
+  .editorial-back { margin-bottom: 1rem; }
+
+  .editorial-label,
+  .editorial-skill-group li,
+  .editorial-channel-text > span,
+  .editorial-copy-status,
+  .editorial-gallery figcaption { font-size: .9375rem; }
+
+  .editorial-category-grid, .editorial-projects { gap: 2.25rem; }
+  .editorial-category-caption { padding-block: 1rem; }
+  .editorial-category-caption p, .editorial-project-copy p { margin-top: .4rem; }
+  .editorial-project-copy { gap: .75rem; padding-block: 1.125rem .75rem; }
+  .editorial-gallery { gap: 1.25rem; }
+
+  .editorial-skill-group { gap: 1rem; }
+  .editorial-email { gap: .75rem; padding: 1.25rem 1.25rem .75rem; }
+  .editorial-email .action { margin-inline-start: -1.125rem; }
+
+  .editorial-case-cover + .editorial-case-copy { margin-top: 1.5rem; }
+
+  /* Wider than the page column, so long case studies get more words per line. */
+  .editorial-case-copy .develop-markdown-custom {
+    margin-inline: -.875rem;
+    border-radius: 1rem;
+  }
+
+  /* The theme's sizes come from the editor and are set for wide screens. */
+  .editorial-case-copy .develop-markdown h1 { font-size: 1.625rem; line-height: 1.15; }
+  .editorial-case-copy .develop-markdown h2 { margin-top: 2rem; font-size: 1.5rem; line-height: 1.15; }
+  .editorial-case-copy .develop-markdown h3 { font-size: 1.1875rem; line-height: 1.3; }
+  .editorial-case-copy .develop-markdown :is(p, li) { font-size: 1rem; line-height: 1.6; }
+  .editorial-case-copy .develop-markdown :is(code, td, th) { font-size: .875rem; }
+}
+
+/* The smallest phones need the arrow's space to keep the address on one line. */
+@media (max-width: 360px) {
+  .editorial-email .action { padding-inline-end: 0; font-size: .9375rem; }
+  .editorial-email .action-arrow { display: none; }
+}

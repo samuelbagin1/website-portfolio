@@ -51,7 +51,7 @@ For live feedback, announce the result once. If validation moves focus to a fiel
 
 ## Portfolio patterns
 
-**Featured project.** Lead with uncropped 16:9 artwork in a 16 px frame. Keep the title, summary and a concrete outcome in live text beneath the artwork. Use two columns on wide screens and stack them below 640 px. Centre one ghost action below the details. Make the whole card a single link, with the capsule as its visual action. [Homepage implementation](../src/App.js)
+**Featured project.** Lead with uncropped 16:9 artwork in a 16 px frame. Keep the title, summary and a concrete outcome in live text beneath the artwork. Use two columns on wide screens and stack them below 640 px. Centre one ghost action below the details, or align it with the text when stacked. Make the whole card a single link, with the capsule as its visual action. [Homepage implementation](../src/App.js)
 
 **Preview reel.** Pair two equally sized 16:9 videos edge to edge inside one 18 px frame. Stack them below 640 px. Each clip links to its destination and has a named link and a trailing arrow. Decorative previews loop silently and inline when motion is enabled. Reserve the frame and provide poster art for reduced motion and unavailable playback. [Reel implementation](../src/landing/HomeReel.jsx)
 

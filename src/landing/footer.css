@@ -152,3 +152,17 @@
     mask-image: linear-gradient(to bottom, transparent, black 34%, black 84%, transparent);
   }
 }
+
+@media (max-width: 640px) {
+  .home-footer-inner { padding-inline: 1.375rem; }
+  .home-footer-brand > a { min-height: 44px; }
+  .home-footer-grid h2 { font-size: 1rem; }
+
+  .home-footer-grid li a,
+  .home-footer-base a {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+
+  .home-footer-grid svg { width: 16px; height: 16px; }
+}

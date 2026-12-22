@@ -115,3 +115,7 @@
   .action, .action-arrow svg { transition: none; }
   .action:active { transform: none; }
 }
+
+@media (max-width: 640px) {
+  .action { font-size: 1rem; }
+}
