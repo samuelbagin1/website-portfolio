@@ -1,6 +1,6 @@
 import Seo, { createWebPageSchema, getAbsoluteUrl } from '../components/Seo';
 import Action from '../components/Action';
-import AsciiImage from '../components/AsciiImage';
+import GlassImage from '../components/GlassImage';
 import SitePage, { PageIntro } from '../components/SitePage';
 import CollectionState from '../components/CollectionState';
 import usePortfolioCollection from '../hooks/usePortfolioCollection';
@@ -41,7 +41,7 @@ export default function Develop() {
                 <article className={index === 0 ? 'editorial-project editorial-project-feature' : 'editorial-project'} key={project._id || slug}>
                   {project.image && (
                     <div className="editorial-media editorial-media-dark">
-                      <AsciiImage src={project.image} alt="" decoding="async" loading={index === 0 ? 'eager' : 'lazy'} />
+                      <GlassImage src={project.image} alt="" decoding="async" loading={index === 0 ? 'eager' : 'lazy'} />
                     </div>
                   )}
                   <div className="editorial-project-copy">

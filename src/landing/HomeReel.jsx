@@ -28,7 +28,7 @@ export default function HomeReel() {
   }, []);
 
   return (
-    <div className="home-films" data-particle-stage="iris" data-home-reveal ref={reel}>
+    <div className="home-films" data-particle-stage="film" data-home-reveal ref={reel}>
       {clips.map(([name, path, src]) => (
         <Link to={path} key={path} aria-label={name}>
           <video

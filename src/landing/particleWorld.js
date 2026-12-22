@@ -1,34 +1,50 @@
 import * as THREE from 'three';
 import {
-  graphShape, irisShape, openingShape, orbShape, randomSequence, ringShape, sampleOpening, sunShape,
+  filmShape, fingertipGap, graphShape, openingShape, orbShape, randomSequence, ringShape, sampleOpening, sunShape,
 } from './particleShapes';
 
 const { clamp, damp, lerp } = THREE.MathUtils;
 const fieldOfView = 45;
 // Fingertip gap in the 840-by-300 hands crop. The camera flies through this point.
-const gap = { x: 394 / 840, y: 143 / 300 };
+const gap = { x: fingertipGap / 840, y: 143 / 300 };
 const glyphs = '01+*#%<>/=@{}:x$';
-const stages = { opening: 0, orb: 1, ring: 2, graph: 3, iris: 4, sun: 5 };
+const stages = { opening: 0, orb: 1, ring: 2, graph: 3, film: 4, sun: 5 };
 
 const vertexShader = `
   attribute vec4 from;
   attribute vec4 to;
   attribute vec4 seed;
-  attribute float pixel;
+  attribute vec2 rest; // size and part of the opening picture
   uniform mat4 uFrom, uTo;
   uniform vec2 uFromStyle, uToStyle, uView, uPointer;
-  uniform float uMix, uTime, uDepth, uRatio, uDrift, uVelocity, uPointerForce, uAlpha, uStage;
+  uniform float uMix, uTime, uDepth, uRatio, uDrift, uVelocity, uPointerForce, uAlpha, uStage, uGap;
   uniform vec4 uQuiet[QUIET_COUNT];
   varying float vAlpha;
   varying float vSize;
   varying float vGlyph;
   varying float vIsGlyph;
 
+  // Keeps the opening alive at rest. Slow and only a few pixels, felt more than seen.
+  vec3 idle(vec3 point) {
+    float unit = uView.y / 900.0;
+    if (rest.y > 1.5) {
+      vec2 at = point.xy / unit;
+      point.y += unit * sin(at.x * 0.0105 - uTime * 0.34) * 1.7;
+      point.x += unit * sin(at.y * 0.05 + at.x * 0.004 + uTime * 0.29) * 1.2;
+    } else if (abs(rest.y) > 0.5) {
+      // The arm stays anchored at the screen edge, so movement grows toward the fingertips.
+      float reach = clamp(1.0 - abs(point.x - uGap) / (uView.x * 0.52), 0.0, 1.0);
+      point.y += unit * sin(uTime * 0.31 + rest.y * 1.1 - reach) * 4.5 * reach * reach;
+      point.x += unit * rest.y * sin(uTime * 0.23) * 2.5 * reach;
+    }
+    return point;
+  }
+
   void main() {
     float start = seed.y * 0.4;
     float blend = smoothstep(start, start + 0.6, uMix);
     float travel = 4.0 * blend * (1.0 - blend);
-    vec3 a = (uFrom * vec4(from.xyz, 1.0)).xyz;
+    vec3 a = (uFrom * vec4(uStage < 1.0 ? idle(from.xyz) : from.xyz, 1.0)).xyz;
     vec3 b = (uTo * vec4(to.xyz, 1.0)).xyz;
     vec3 point = mix(a, b, blend);
     vec2 path = b.xy - a.xy;
@@ -49,7 +65,7 @@ const vertexShader = `
     gl_Position = clip;
 
     float grain = 0.55 + seed.z * 1.05 + seed.w * 1.3;
-    float size = mix(uFromStyle.x * mix(pixel, grain, uFromStyle.y), uToStyle.x * mix(pixel, grain, uToStyle.y), blend);
+    float size = mix(uFromStyle.x * mix(rest.x, grain, uFromStyle.y), uToStyle.x * mix(rest.x, grain, uToStyle.y), blend);
     // Dots cover less than their bounding square, so they are drawn slightly larger.
     vSize = size * 1.22 * uDepth / max(distance, 1.0);
     // Particles close to the lens turn into characters, drawn larger so they can be read.
@@ -130,7 +146,7 @@ export function mountParticleWorld({ canvas, root, hero, heading, handsFrame, ha
     uView: value(new THREE.Vector2()), uPointer: value(new THREE.Vector2(9999, 9999)),
     uColor: value(new THREE.Vector3()), uGlyphs: value(texture),
     uMix: value(0), uTime: value(0), uDepth: value(1), uRatio: value(1), uDrift: value(0), uVelocity: value(0),
-    uPointerForce: value(0), uQuiet: value((quietZones.length ? quietZones : [null]).map(() => new THREE.Vector4(0, 0, -1e5, -1e5))), uAlpha: value(1), uStage: value(0),
+    uPointerForce: value(0), uQuiet: value((quietZones.length ? quietZones : [null]).map(() => new THREE.Vector4(0, 0, -1e5, -1e5))), uAlpha: value(1), uStage: value(0), uGap: value(0),
   };
   const material = new THREE.ShaderMaterial({
     defines: { QUIET_COUNT: uniforms.uQuiet.value.length },
@@ -184,7 +200,7 @@ export function mountParticleWorld({ canvas, root, hero, heading, handsFrame, ha
     if (nextCount > count || !shapes.length) {
       // Leave headroom so an ordinary resize only rebuilds the opening shape.
       count = Math.ceil(nextCount * 1.08);
-      shapes = [null, orbShape(count), ringShape(count), graphShape(count), irisShape(count), sunShape(count)]
+      shapes = [null, orbShape(count), ringShape(count), graphShape(count), filmShape(count), sunShape(count)]
         .map(data => data && new THREE.BufferAttribute(data, 4));
       const random = randomSequence(77);
       const seeds = new Float32Array(count * 4);
@@ -194,9 +210,14 @@ export function mountParticleWorld({ canvas, root, hero, heading, handsFrame, ha
       geometry.setAttribute('seed', new THREE.BufferAttribute(seeds, 4));
     }
     shapes[stages.opening] = new THREE.BufferAttribute(openingShape(points, count, width, height), 4);
-    const pixels = new Float32Array(count);
-    for (let index = 0; index < count; index++) pixels[index] = points[index]?.pixel ?? 1.4;
-    geometry.setAttribute('pixel', new THREE.BufferAttribute(pixels, 1));
+    const rest = new Float32Array(count * 2);
+    for (let index = 0; index < count; index++) {
+      const { pixel = 1.4, part = 0 } = points[index] ?? {};
+      rest.set([pixel, part], index * 2);
+    }
+    geometry.setAttribute('rest', new THREE.BufferAttribute(rest, 2));
+    const frame = handsFrame.getBoundingClientRect();
+    uniforms.uGap.value = frame.left - stage.left + frame.width * gap.x - width / 2;
     geometry.setAttribute('position', shapes[stages.opening]);
     segment = -1;
   }
@@ -251,11 +272,13 @@ export function mountParticleWorld({ canvas, root, hero, heading, handsFrame, ha
       position.set(x, (height / 2 - centre) * 0.65, -depth * 0.12);
       rotation.set(Math.sin(time * 0.17) * 0.08 + (height / 2 - centre) / height * 0.35, Math.sin(time * 0.11) * 0.28 + (centre / height - 0.5) * 0.7, 0);
       scale.setScalar(Math.max(width * 0.33, height * 0.42));
-    } else if (stage === stages.iris) {
-      const travel = (height / 2 - bounds.top - bounds.height / 2) / height;
-      position.set(x, y, 0);
-      rotation.set(travel * 0.4, Math.sin(time * 0.2) * 0.12, time * 0.05 + travel * 1.6);
-      scale.setScalar(Math.max(bounds.width * 0.64, Math.min(width, height) * 0.46));
+    } else if (stage === stages.film) {
+      // The film runs through the frame as the page moves, and creeps on its own.
+      const travel = clamp((height / 2 - bounds.top - bounds.height / 2) / height, -1.2, 1.2);
+      const reach = Math.max(width * 0.46, height * 0.5);
+      position.set(x - travel * reach * 0.5 + Math.sin(time * 0.16) * reach * 0.06, y * 0.8, 0);
+      rotation.set(0.12 + Math.sin(time * 0.23) * 0.08, travel * 0.3 + Math.sin(time * 0.17) * 0.1, 0.1);
+      scale.setScalar(reach);
     } else {
       position.set(width * 0.03, height / 2 - bounds.top, 0);
       rotation.set(0, 0, 0);
@@ -305,13 +328,13 @@ export function mountParticleWorld({ canvas, root, hero, heading, handsFrame, ha
 
     const daylight = smooth(0.52, 0.78, progress);
     const ink = lerp(0.96, 0.075, smooth(0.3, 0.6, daylight));
-    const warmth = smooth(0.35, 0.95, stage - stages.iris);
+    const warmth = smooth(0.35, 0.95, stage - stages.film);
     uniforms.uColor.value.set(lerp(ink, 0.86, warmth), lerp(ink, 0.36, warmth), lerp(ink, 0.12, warmth));
     uniforms.uStage.value = stage;
     uniforms.uMix.value = blend;
     uniforms.uTime.value = time;
     uniforms.uAlpha.value = alpha * lerp(1, 1.35, daylight);
-    uniforms.uDrift.value = lerp(0.7, 5, smooth(0, 1, stage)) * (1 - 0.6 * smooth(1.4, 2, stage));
+    uniforms.uDrift.value = lerp(0.35, 5, smooth(0, 1, stage)) * (1 - 0.6 * smooth(1.4, 2, stage));
     uniforms.uVelocity.value = Math.abs(velocity) * smooth(0.5, 1, stage);
     // Copy stays legible because particles thin out around it.
     quietRanges.forEach((range, index) => {

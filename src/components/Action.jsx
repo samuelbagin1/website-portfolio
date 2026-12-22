@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import './action.css';
 
 // Right stays on the site, up-right leaves it.
-const arrows = { forward: ArrowRight, back: ArrowLeft, down: ArrowDown, external: ArrowUpRight };
+const arrows = { forward: ArrowRight, back: ArrowLeft, external: ArrowUpRight };
 
 export function ActionArrow({ direction = 'forward', className = '' }) {
   const Arrow = arrows[direction];

@@ -9,12 +9,6 @@
   --action-face: var(--paper);
 }
 
-.samuel-home .action-on-dark,
-.samuel-home .action-on-dark .action-arrow {
-  --action-fill: var(--paper);
-  --action-face: var(--ink);
-}
-
 .action {
   display: inline-flex;
   align-items: center;
@@ -33,7 +27,7 @@
   transition: transform 160ms cubic-bezier(.23, 1, .32, 1);
 }
 
-.action:is(.action-forward, .action-external, .action-down) { padding-right: 5px; }
+.action:is(.action-forward, .action-external) { padding-right: 5px; }
 .action-back { padding-left: 5px; }
 .action:active, a:active .action { transform: scale(.97); }
 
@@ -68,7 +62,6 @@
 
 .action-arrow-forward { --exit-x: 1; }
 .action-arrow-back { --exit-x: -1; }
-.action-arrow-down { --exit-y: 1; }
 .action-arrow-external { --exit-x: 1; --exit-y: -1; }
 
 .action-arrow svg {

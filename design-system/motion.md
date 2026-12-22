@@ -33,13 +33,13 @@ function showDockedState(docked, reducedMotion) {
 
 | Moment | Behavior |
 | --- | --- |
-| Opening hero | Dithered hands and type rest on a dark stage. Scroll flies the camera through the gap between the fingertips. Particles near the lens turn into characters. |
+| Opening hero | Dithered hands and type rest on a dark stage. Scroll flies the camera through the gap between the fingertips. Particles near the lens turn into characters. At rest the hands and title drift slowly by a few pixels, just enough to feel alive. |
 | Orb | The cloud gathers into an orb, the camera enters it and the background lifts to paper. The orb settles beside the caption. |
 | Portrait | The orb becomes a tilted ring turning around the portrait. |
 | Featured project | The ring opens into a 3D knowledge graph on both sides of the card. |
-| Preview reel | The graph closes into a nine-bladed lens iris behind the videos. |
-| Photography | The iris becomes an orange sun and sea that meet the sunset photograph at its top edge, then fade out. |
-| Photographs | Images arrive as ASCII and resolve from top to bottom. A mouse turns a small area back into characters. |
+| Preview reel | The graph unrolls into two strips of film that run behind the videos with the scroll. |
+| Photography | The film becomes an orange sun and sea that meet the sunset photograph at its top edge, then fade out. |
+| Photographs | Images arrive behind ribbed glass that clears from top to bottom. The glass returns softly around a mouse. |
 | Eagle footer | Load the Three.js depth mesh when it enters view. The whole wings flex while the landscape remains nearly still. Use the original panorama when motion is reduced or WebGL is unavailable. |
 
 Use the shared Chalk surface across the hero and biography so the light transition has no seam. Particles render behind the page and thin out around elements marked `data-particle-quiet`, so copy stays legible. Drive the main sequence from scroll position so it reverses. Ease changes to active media and keep timed fades short enough to finish after the reader pauses. Suspend the gallery and eagle render loops offscreen. With reduced motion, show the portrait, caption, poster images, static gallery dither and eagle artwork in ordinary document flow.

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Action from '../components/Action';
+import { ArrowDown } from 'lucide-react';
 import painting from './assets/creation.jpg';
 import './hero.css';
 
@@ -20,6 +20,7 @@ export default function LandingHero({ canvas }) {
 
   useEffect(() => {
     const hero = stage.current;
+    const cue = copy.current;
     const root = hero.closest('.samuel-home');
     const targets = [...root.querySelectorAll('[data-particle-stage]')]
       .map(element => ({ element, name: element.dataset.particleStage }));
@@ -35,7 +36,7 @@ export default function LandingHero({ canvas }) {
         progress: 1,
         ease: 'none',
         onUpdate: () => {
-          gsap.set(copy.current, { autoAlpha: 1 - Math.min(1, playhead.progress / 0.14) });
+          gsap.set(cue, { autoAlpha: 1 - Math.min(1, playhead.progress / 0.14) });
         },
         scrollTrigger: {
           id: 'landing-particle-hero',
@@ -72,7 +73,7 @@ export default function LandingHero({ canvas }) {
         // Without particles the pinned distance would be an empty scroll.
         pin.scrollTrigger?.kill(true);
         pin.kill();
-        gsap.set(copy.current, { clearProps: 'opacity,visibility' });
+        gsap.set(cue, { clearProps: 'opacity,visibility' });
         ScrollTrigger.refresh();
       }
 
@@ -119,7 +120,10 @@ export default function LandingHero({ canvas }) {
       </div>
       <p className="particle-hero__caption">I build AI systems and tell stories through film and photography.</p>
       <div ref={copy} className="particle-hero__copy">
-        <Action href="#selected-work" direction="down" className="action-on-dark">Explore my work</Action>
+        <a className="hero-cue" href="#selected-work">
+          <span>Explore my work</span>
+          <ArrowDown aria-hidden="true" size={16} />
+        </a>
       </div>
     </section>
   );

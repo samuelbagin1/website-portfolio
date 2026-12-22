@@ -2,6 +2,7 @@
 // [x, y, z, brightness] per particle, so any shape can morph into any other.
 import painting from './assets/creation.jpg';
 
+export const fingertipGap = 394;
 const tau = Math.PI * 2;
 const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
@@ -88,7 +89,7 @@ export function sampleOpening(heading, handsFrame, handSamples, stage) {
   const frame = handsFrame.getBoundingClientRect();
   const scale = frame.width / 840;
   const title = sampleTitle(heading, stage, width, cell * 1.19).map(({ x, y, light }) => ({
-    x: x - width / 2, y: height / 2 - y, z: 0, light, pixel: cell * 0.84,
+    x: x - width / 2, y: height / 2 - y, z: 0, light, pixel: cell * 0.84, part: 2,
   }));
   // Highlights sit nearer the camera, which gives the flat painting relief in the fly-through.
   const hands = handSamples.map(({ x, y, light }) => ({
@@ -97,6 +98,8 @@ export function sampleOpening(heading, handsFrame, handSamples, stage) {
     z: (light - 0.45) * 150 * scale,
     light: 0.58 + light * 0.36,
     pixel: Math.max(0.92, scale * 1.38),
+    // Which hand a particle belongs to: -1 left, 1 right. The title is 2, loose dust 0.
+    part: x < fingertipGap ? -1 : 1,
   }));
   return [...title, ...hands];
 }
@@ -201,32 +204,52 @@ export function graphShape(count) {
   });
 }
 
-/** Nine-bladed lens iris facing the camera, with barrel rings receding behind it. */
-export function irisShape(count) {
-  const blades = 9;
+const filmFrame = 0.56;
+const filmHole = filmFrame / 5;
+
+// Bends a flat strip (u along it, v from -1 to 1 across it) through space.
+function filmPoint(u, v, far) {
+  const twist = 0.55 * Math.sin(u * 1.25 + (far ? 2.2 : 0.4));
+  const across = v * 0.19;
+  const y = far ? -0.34 * Math.sin(u * 1.5 + 0.6) - 0.1 * u : 0.3 * Math.sin(u * 1.35) + 0.1 * u;
+  const z = (far ? -0.85 : 0) + 0.38 * Math.cos(u * 1.1);
+  return [u, y + across * Math.cos(twist), z + across * Math.sin(twist)];
+}
+
+/** Two strips of film, one behind the other, long enough to run past the screen edges. */
+export function filmShape(count) {
   return build(count, 57, random => {
-    const angle = random() * tau;
+    const far = random() < 0.32;
     const kind = random();
-    if (kind < 0.3) {
-      const ring = Math.floor(random() * 5);
-      const radius = 1 + (ring === 0 ? 0 : 0.025 * ring) + (random() - 0.5) * 0.012;
-      return [Math.cos(angle) * radius, Math.sin(angle) * radius, -ring * 0.22, 0.75 - ring * 0.11];
+    const side = random() < 0.5 ? -1 : 1;
+    const thin = (random() - 0.5) * 0.018;
+    let u = (random() - 0.5) * 5.6;
+    let v;
+    let light;
+    if (kind < 0.24) {
+      v = side * (1 + thin);
+      light = 0.85;
+    } else if (kind < 0.54) {
+      // Walk the outline of one sprocket hole.
+      const centre = (Math.floor(u / filmHole) + 0.5) * filmHole;
+      const angle = random() * tau;
+      const corner = Math.max(Math.abs(Math.cos(angle)), Math.abs(Math.sin(angle))) ** 0.8;
+      u = centre + Math.cos(angle) / corner * filmHole * 0.27;
+      v = side * (0.81 + Math.sin(angle) / corner * 0.095);
+      light = 0.8;
+    } else if (kind < 0.63) {
+      v = side * (0.62 + thin);
+      light = 0.7;
+    } else if (kind < 0.73) {
+      u = Math.round(u / filmFrame) * filmFrame + (random() < 0.5 ? -1 : 1) * 0.014;
+      v = (random() * 2 - 1) * 0.62;
+      light = 0.7;
+    } else {
+      // Exposed frames alternate between dense and thin grain.
+      v = (random() * 2 - 1) * 0.6;
+      light = Math.abs(Math.floor(u / filmFrame)) % 2 ? 0.6 : 0.22;
     }
-    if (kind < 0.36) {
-      const tick = Math.floor(random() * 72) / 72 * tau;
-      const radius = 1.05 + random() * 0.06;
-      return [Math.cos(tick) * radius, Math.sin(tick) * radius, 0.02, 0.7];
-    }
-    // Each blade sweeps from the barrel to the opening. Shading fades away from its leading edge.
-    const blade = Math.floor(random() * blades) / blades * tau;
-    const sweep = random();
-    const width = random() ** 2.6 * (tau / blades);
-    const radius = 0.98 - 0.6 * sweep;
-    const turn = blade + sweep * 1.35 + width;
-    return [
-      Math.cos(turn) * radius, Math.sin(turn) * radius,
-      0.05 * Math.sin(width * 4), 0.7 * (1 - width / (tau / blades)) + 0.08,
-    ];
+    return [...filmPoint(u, v, far), light * (far ? 0.5 : 1)];
   });
 }
 

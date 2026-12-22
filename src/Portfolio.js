@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Seo, { createWebPageSchema } from './components/Seo';
 import { ActionArrow } from './components/Action';
-import AsciiImage from './components/AsciiImage';
+import GlassImage from './components/GlassImage';
 import SitePage, { PageIntro } from './components/SitePage';
 
 const description = 'Explore AI, data engineering, web development, photography, video, and graphic design work by Samuel Bagin.';
@@ -44,7 +44,7 @@ export default function Portfolio() {
         {categories.map(({ title, detail, slug, image }) => (
           <Link className="editorial-category" to={`/portfolio/${slug}`} key={slug}>
             <div className={`editorial-media category-image category-${slug}`} aria-hidden="true">
-              {image ? <AsciiImage src={image} alt="" decoding="async" loading={slug === 'develop' ? 'eager' : 'lazy'} /> : (
+              {image ? <GlassImage src={image} alt="" decoding="async" loading={slug === 'develop' ? 'eager' : 'lazy'} /> : (
                 <span className="category-type"><span>Graphic</span><em>design</em></span>
               )}
             </div>
