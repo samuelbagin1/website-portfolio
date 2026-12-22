@@ -6,7 +6,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Seo, { getAbsoluteUrl } from './components/Seo';
 import BeholdWidget from './components/BeholdWidget';
 import Action from './components/Action';
-import RevealImage from './components/RevealImage';
 import LandingHero from './landing/LandingHero';
 import HomeFooter from './landing/HomeFooter';
 import HomeReel from './landing/HomeReel';
@@ -186,7 +185,7 @@ export default function App() {
             <div className="home-editorial">
               <section className="home-bio" aria-labelledby="home-bio-title" data-home-reveal>
                 <div className="home-portrait" data-particle-stage="ring">
-                  <RevealImage scrub src={homeSchema['@graph'][1].image} alt="Samuel Bagin" loading="lazy" decoding="async" />
+                  <img src={homeSchema['@graph'][1].image} alt="Samuel Bagin" loading="lazy" decoding="async" />
                 </div>
                 <div data-particle-quiet>
                   <h2 id="home-bio-title" data-home-type>Hi, I’m Sam.</h2>
@@ -198,7 +197,7 @@ export default function App() {
                 <h2 id="home-work-title" data-particle-quiet data-home-type>Selected work</h2>
                 <Link className="project-feature" to="/portfolio/develop/ai-based-knowledge-graph-construction-6a53ab28" data-particle-stage="graph" data-home-reveal>
                   <div className="project-feature-art">
-                    <RevealImage scrub src="https://res.cloudinary.com/dqktedlja/image/upload/v1783868199/develop/073a925e6dee48ec8f1ed3600_gspkq8.webp" alt="AI knowledge graph visualization" loading="lazy" decoding="async" />
+                    <img src="https://res.cloudinary.com/dqktedlja/image/upload/v1783868199/develop/073a925e6dee48ec8f1ed3600_gspkq8.webp" alt="AI knowledge graph visualization" loading="lazy" decoding="async" />
                   </div>
                   <div className="project-feature-details" data-particle-quiet>
                     <h3>AI-Based Knowledge Graph Construction</h3>
@@ -216,7 +215,7 @@ export default function App() {
                 <h2 id="home-photo-title" data-particle-quiet data-home-type>Photography</h2>
                 <Link to="/portfolio/photo" className="home-sunset" data-particle-stage="sun" aria-label="Explore the photography portfolio">
                   <div className="home-sunset-media">
-                    <RevealImage scrub src="https://res.cloudinary.com/dqktedlja/image/upload/v1751052585/test/f15eef31795b4e26bfb626803_tadpfx.webp" loading="lazy" decoding="async" />
+                    <img src="https://res.cloudinary.com/dqktedlja/image/upload/v1751052585/test/f15eef31795b4e26bfb626803_tadpfx.webp" alt="" loading="lazy" decoding="async" />
                   </div>
                 </Link>
                 <div className="home-photo-feed">

@@ -17,7 +17,6 @@
 | --- | --- |
 | Homepage layout, featured project and photography | [App.js](../src/App.js) and [home.css](../src/landing/home.css) |
 | Scroll-scrubbed hero and particle world | [LandingHero.jsx](../src/landing/LandingHero.jsx), [particleWorld.js](../src/landing/particleWorld.js) and [particleShapes.js](../src/landing/particleShapes.js) |
-| Darkroom image reveal | [RevealImage.jsx](../src/components/RevealImage.jsx) and [photoRenderer.js](../src/components/photoRenderer.js) |
 | Links and buttons with arrows | [Action.jsx](../src/components/Action.jsx) |
 | Photo field and paired video previews | [GalleryDither.jsx](../src/landing/GalleryDither.jsx) and [HomeReel.jsx](../src/landing/HomeReel.jsx) |
 | Footer and progressive 3D enhancement | [HomeFooter.jsx](../src/landing/HomeFooter.jsx), [EaglePanorama.jsx](../src/landing/EaglePanorama.jsx) and [eagleDepth.js](../src/landing/eagleDepth.js) |
