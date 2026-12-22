@@ -9,27 +9,30 @@
   --action-face: var(--paper);
 }
 
+/* Ghost: only the label and arrow at rest, a soft surface on hover. */
 .action {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 10px;
   max-width: 100%;
-  min-height: 48px;
-  padding: 5px 22px;
+  min-height: 44px;
+  padding: 5px 18px;
   border-radius: 999px;
-  background: var(--action-fill);
-  color: var(--action-face);
+  background: transparent;
+  color: var(--action-fill);
   font-size: .9375rem;
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
-  transition: transform 160ms cubic-bezier(.23, 1, .32, 1);
+  transition: background-color 180ms ease, transform 160ms cubic-bezier(.23, 1, .32, 1);
 }
 
-.action:is(.action-forward, .action-external) { padding-right: 5px; }
-.action-back { padding-left: 5px; }
 .action:active, a:active .action { transform: scale(.97); }
+
+@media (hover: hover) and (pointer: fine) {
+  .action:hover, a:hover .action { background: color-mix(in srgb, var(--action-fill) 8%, transparent); }
+}
 
 .action-label {
   display: inline-flex;
@@ -56,8 +59,11 @@
 }
 
 .action > .action-arrow {
-  background: var(--action-face);
-  color: var(--action-fill);
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
 }
 
 .action-arrow-forward { --exit-x: 1; }

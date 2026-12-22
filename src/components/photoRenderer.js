@@ -1,5 +1,5 @@
 // One WebGL context shared by every photo on the page. Browsers cap live contexts,
-// so each GlassImage asks for a frame and copies it into its own 2D canvas.
+// so each RevealImage asks for a frame and copies it into its own 2D canvas.
 const vertexSource = `
   attribute vec2 corner;
   varying vec2 vPoint;
@@ -14,10 +14,9 @@ const fragmentSource = `
   uniform sampler2D uPhoto;
   uniform vec2 uSize;    // frame in CSS pixels
   uniform vec2 uFit;     // photo size relative to the frame
-  uniform vec3 uLens;    // pointer x, y and radius in CSS pixels
-  uniform float uClear;  // 0 behind glass, 1 clear
+  uniform vec3 uRipple;  // pointer x, y in CSS pixels and strength from 0 to 1
+  uniform float uDevelop; // 0 blank paper, 1 finished photo
   uniform float uTime;
-  uniform float uRib;    // rib width in CSS pixels
   varying vec2 vPoint;
 
   vec4 photo(vec2 point) {
@@ -26,35 +25,40 @@ const fragmentSource = `
     return texture2D(uPhoto, clamp(uv, 0.0, 1.0)) * mix(1.0, inside.x * inside.y, step(min(uFit.x, uFit.y), 0.999));
   }
 
+  float hash(vec2 at) {
+    return fract(sin(dot(at, vec2(127.1, 311.7))) * 43758.5453);
+  }
+
+  float noise(vec2 at) {
+    vec2 cell = floor(at);
+    vec2 part = fract(at);
+    part = part * part * (3.0 - 2.0 * part);
+    return mix(
+      mix(hash(cell), hash(cell + vec2(1.0, 0.0)), part.x),
+      mix(hash(cell + vec2(0.0, 1.0)), hash(cell + 1.0), part.x), part.y);
+  }
+
   void main() {
     vec2 point = vec2(vPoint.x, 1.0 - vPoint.y);
     vec2 pixel = point * uSize;
-    // The glass clears from the top edge down, with a slow uneven front.
-    float front = point.y + 0.07 * sin(point.x * 5.0 + uTime * 0.7);
-    float glass = 1.0 - smoothstep(0.0, 1.0, (uClear * 2.1 - front) / 0.9);
-    float lens = uLens.z > 0.5 ? 1.0 - smoothstep(uLens.z * 0.35, uLens.z, distance(pixel, uLens.xy)) : 0.0;
-    glass = max(glass, lens * 0.8);
-    if (glass < 0.002) {
-      gl_FragColor = photo(point);
-      return;
-    }
 
-    float bend = sin(pixel.y * 0.011 + uTime * 0.8) * 5.0 * glass;
-    float rib = fract((pixel.x + bend) / uRib) - 0.5;
-    // Every rib is a small cylinder that squeezes a wider slice of the photo into itself.
-    float reach = rib * abs(rib) * 2.0 * glass * uRib * 5.5 / uSize.x;
-    float split = 0.16;
-    vec4 color = vec4(0.0);
-    for (int step = 0; step < 4; step++) {
-      vec2 blur = vec2(0.0, (float(step) - 1.5) * 3.0 * glass / uSize.y);
-      vec4 middle = photo(point + vec2(reach, 0.0) + blur);
-      color += vec4(
-        photo(point + vec2(reach * (1.0 + split), 0.0) + blur).r, middle.g,
-        photo(point + vec2(reach * (1.0 - split), 0.0) + blur).b, middle.a);
+    // Water under the pointer. It only moves while the pointer does.
+    vec2 away = pixel - uRipple.xy;
+    float reach = length(away);
+    float wave = sin(reach * 0.075 - uTime * 7.0) * exp(-reach * reach / 16000.0) * uRipple.z;
+    vec4 color = photo(point + away / max(reach, 1.0) * wave * 10.0 / uSize);
+
+    if (uDevelop < 1.0) {
+      // Developer spreads unevenly. Shadows come up first, then midtones, then colour.
+      float pool = noise(pixel / 130.0) * 0.65 + noise(pixel / 41.0 + 7.0) * 0.35;
+      float time = clamp(uDevelop * 1.45 - pool * 0.45, 0.0, 1.0);
+      float light = dot(color.rgb, vec3(0.2126, 0.7152, 0.0722));
+      vec3 paper = vec3(0.905, 0.89, 0.85) * color.a;
+      float tone = smoothstep(light * 0.5, light * 0.5 + 0.38, time);
+      vec3 print = mix(paper, vec3(light) * vec3(1.02, 1.0, 0.96), tone);
+      print += (hash(floor(pixel * 1.5) + floor(uTime * 12.0)) - 0.5) * 0.09 * (1.0 - time) * color.a;
+      color.rgb = clamp(mix(print, color.rgb, smoothstep(0.55, 1.0, time)), 0.0, color.a);
     }
-    color *= 0.25;
-    float shine = smoothstep(0.2, 0.5, rib) * 0.13 - smoothstep(-0.2, -0.5, rib) * 0.15;
-    color.rgb = clamp(color.rgb + shine * glass * color.a, 0.0, color.a);
     gl_FragColor = color;
   }
 `;
@@ -84,7 +88,7 @@ function create() {
   gl.enableVertexAttribArray(0);
   gl.bindAttribLocation(program, 0, 'corner');
   gl.vertexAttribPointer(gl.getAttribLocation(program, 'corner'), 2, gl.FLOAT, false, 0, 0);
-  const at = Object.fromEntries(['uSize', 'uFit', 'uLens', 'uClear', 'uTime', 'uRib']
+  const at = Object.fromEntries(['uSize', 'uFit', 'uRipple', 'uDevelop', 'uTime']
     .map(name => [name, gl.getUniformLocation(program, name)]));
 
   return {
@@ -100,7 +104,7 @@ function create() {
       return texture;
     },
     release: texture => gl.deleteTexture(texture),
-    draw(target, texture, { width, height, fit, lens, clear, time }) {
+    draw(target, texture, { width, height, fit, ripple, develop, time }) {
       const { width: pixelWidth, height: pixelHeight } = target.canvas;
       // Growing only avoids reallocating the buffer when several photos are visible.
       if (canvas.width < pixelWidth) canvas.width = pixelWidth;
@@ -110,10 +114,9 @@ function create() {
       gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.uniform2f(at.uSize, width, height);
       gl.uniform2f(at.uFit, fit[0], fit[1]);
-      gl.uniform3f(at.uLens, lens[0], lens[1], lens[2]);
-      gl.uniform1f(at.uClear, clear);
+      gl.uniform3f(at.uRipple, ripple[0], ripple[1], ripple[2]);
+      gl.uniform1f(at.uDevelop, develop);
       gl.uniform1f(at.uTime, time);
-      gl.uniform1f(at.uRib, Math.max(12, Math.min(30, width / 34)));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       target.clearRect(0, 0, pixelWidth, pixelHeight);
       target.drawImage(canvas, 0, 0, pixelWidth, pixelHeight, 0, 0, pixelWidth, pixelHeight);
@@ -121,7 +124,7 @@ function create() {
   };
 }
 
-export function getGlassRenderer() {
+export function getPhotoRenderer() {
   if (shared?.lost()) shared = undefined;
   if (shared === undefined) {
     try {

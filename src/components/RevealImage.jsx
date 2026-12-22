@@ -1,15 +1,13 @@
 import { useEffect, useRef } from 'react';
-import { getGlassRenderer } from './glassRenderer';
-import './glass-image.css';
-
-const lensRadius = 150;
+import { getPhotoRenderer } from './photoRenderer';
+import './reveal-image.css';
 
 /**
- * A photo that arrives behind ribbed glass and clears. `scrub` ties the change to
- * scroll position. Otherwise it plays once when the image enters. Once clear, the
- * canvas is empty and the ordinary <img> is what the reader sees.
+ * A photo that develops like a darkroom print. `scrub` ties the change to scroll
+ * position. Otherwise it plays once when the image enters. When finished, the canvas
+ * is empty and the reader sees the ordinary <img>. A moving mouse ripples it like water.
  */
-export default function GlassImage({ src, alt = '', scrub = false, className = '', ...props }) {
+export default function RevealImage({ src, alt = '', scrub = false, className = '', ...props }) {
   const frameRef = useRef(null);
   const imageRef = useRef(null);
   const canvasRef = useRef(null);
@@ -24,8 +22,9 @@ export default function GlassImage({ src, alt = '', scrub = false, className = '
     const context = canvasRef.current.getContext('2d');
     if (!context) return undefined;
     const hitArea = frame.closest('a, button') || frame;
-    const lens = { x: 0, y: 0, size: 0 };
+    const ripple = { x: 0, y: 0, strength: 0 };
     let pointer = null;
+    let stirred = 0;
     let renderer = null;
     let texture = null;
     let width = 0;
@@ -52,7 +51,7 @@ export default function GlassImage({ src, alt = '', scrub = false, className = '
 
     function prepare() {
       if (texture || !image.complete || !image.naturalWidth) return Boolean(texture);
-      renderer = getGlassRenderer();
+      renderer = getPhotoRenderer();
       if (!renderer) return false;
       try {
         texture = renderer.upload(image);
@@ -79,26 +78,32 @@ export default function GlassImage({ src, alt = '', scrub = false, className = '
       const view = window.innerHeight;
       if (bounds.top > view || bounds.bottom < 0) return;
       if (bounds.top < view * 0.92) elapsed += dt;
-      const clear = Math.max(0, Math.min(1, scrub ? (view * 0.96 - bounds.top) / (view * 0.62) : elapsed / 1.5));
+      const develop = Math.max(0, Math.min(1, scrub ? (view * 0.92 - bounds.top) / (view * 0.76) : elapsed / 1.9));
 
       if (pointer) {
-        const follow = lens.size < 0.03 ? 1 : 1 - Math.exp(-dt * 10);
-        lens.x += (pointer.x - bounds.left - lens.x) * follow;
-        lens.y += (pointer.y - bounds.top - lens.y) * follow;
+        const follow = ripple.strength < 0.03 ? 1 : 1 - Math.exp(-dt * 9);
+        ripple.x += (pointer.x - bounds.left - ripple.x) * follow;
+        ripple.y += (pointer.y - bounds.top - ripple.y) * follow;
       }
-      lens.size += ((pointer ? 1 : 0) - lens.size) * (1 - Math.exp(-dt * 7));
-      const radius = lens.size < 0.01 ? 0 : lens.size * Math.min(lensRadius, width * 0.36);
-      if (clear === 1 && !radius) {
+      // Movement stirs the surface, which then settles by itself.
+      ripple.strength = Math.min(1, ripple.strength + stirred / 260) * Math.exp(-dt * 1.9);
+      stirred = 0;
+      if (ripple.strength < 0.015) ripple.strength = 0;
+      if (develop === 1 && !ripple.strength) {
         if (painted) context.clearRect(0, 0, context.canvas.width, context.canvas.height);
         painted = false;
         return;
       }
-      renderer.draw(context, texture, { width, height, fit, clear, lens: [lens.x, lens.y, radius], time: now / 1000 });
+      renderer.draw(context, texture, {
+        width, height, fit, develop, ripple: [ripple.x, ripple.y, ripple.strength], time: (now / 1000) % 600,
+      });
       painted = true;
     }
 
     function move(event) {
-      if (event.pointerType === 'mouse') pointer = { x: event.clientX, y: event.clientY };
+      if (event.pointerType !== 'mouse') return;
+      if (pointer) stirred += Math.hypot(event.clientX - pointer.x, event.clientY - pointer.y);
+      pointer = { x: event.clientX, y: event.clientY };
     }
     function leave() {
       pointer = null;
@@ -127,7 +132,7 @@ export default function GlassImage({ src, alt = '', scrub = false, className = '
   }, [src, scrub, readable]);
 
   return (
-    <span className={`glass-image ${className}`.trim()} ref={frameRef}>
+    <span className={`reveal-image ${className}`.trim()} ref={frameRef}>
       <img {...(readable ? { crossOrigin: 'anonymous' } : {})} src={src} alt={alt} ref={imageRef} {...props} />
       <canvas ref={canvasRef} aria-hidden="true" />
     </span>

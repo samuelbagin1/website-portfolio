@@ -156,11 +156,11 @@
   border: 0;
 }
 
-.editorial-category .glass-image {
+.editorial-category .reveal-image {
   transition: transform 400ms cubic-bezier(.2, .7, .2, 1);
 }
 
-.editorial-category:hover .glass-image { transform: scale(1.035); }
+.editorial-category:hover .reveal-image { transform: scale(1.035); }
 
 .category-graphic {
   display: grid;
@@ -251,11 +251,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .editorial-main :is(.editorial-category .glass-image, .editorial-channel) {
+  .editorial-main :is(.editorial-category .reveal-image, .editorial-channel) {
     transition: none;
   }
 
-  .editorial-category:hover .glass-image { transform: none; }
+  .editorial-category:hover .reveal-image { transform: none; }
 }
 
 .editorial-gallery {
@@ -325,17 +325,20 @@
   outline-color: var(--chalk);
 }
 
-.editorial-lightbox figure { text-align: center; }
-
 .editorial-lightbox img {
   max-width: 100%;
-  max-height: min(76svh, 900px);
+  max-height: 88svh;
   margin-inline: auto;
   border-radius: var(--radius-field);
   object-fit: contain;
 }
 
-.editorial-lightbox figcaption { margin-top: .75rem; }
+/* Ghost actions have no visible edge, so their text lines up with the copy above. */
+.editorial-main :is(.editorial-back, .editorial-project:not(.editorial-project-feature) .action) { margin-inline-start: -1.125rem; }
+.editorial-project .action { white-space: nowrap; }
+@media (max-width: 44rem) {
+  .editorial-main .editorial-project-feature .action { margin-inline-start: -1.125rem; }
+}
 .editorial-back { margin-bottom: clamp(2rem, 5vw, 4rem); }
 
 .editorial-case-cover { background: var(--secondary); }

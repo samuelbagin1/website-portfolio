@@ -1,7 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Action from "../components/Action";
-import GlassImage from "../components/GlassImage";
+import RevealImage from "../components/RevealImage";
 import SitePage, { PageIntro } from "../components/SitePage";
 import CollectionState from "../components/CollectionState";
 import usePortfolioCollection from "../hooks/usePortfolioCollection";
@@ -95,7 +95,7 @@ export default function DevelopDetailed() {
           <article className="editorial-case-study">
             {project.image && (
               <div className="editorial-media editorial-case-cover">
-                <GlassImage src={project.image} alt="" decoding="async" />
+                <RevealImage src={project.image} alt="" decoding="async" />
               </div>
             )}
             <div className="editorial-case-copy">

@@ -39,7 +39,7 @@ function showDockedState(docked, reducedMotion) {
 | Featured project | The ring opens into a 3D knowledge graph on both sides of the card. |
 | Preview reel | The graph settles into rows of ridgelines: mountains on both sides, a valley behind the videos. |
 | Photography | The mountains become an orange sun and sea that meet the sunset photograph at its top edge, then fade out. |
-| Photographs | Images arrive behind ribbed glass that clears from top to bottom. The glass returns softly around a mouse. |
+| Photographs | Images develop like darkroom prints: paper, then shadows, then colour. A moving mouse ripples them like water and they settle when it stops. |
 | Eagle footer | Load the Three.js depth mesh when it enters view. The whole wings flex while the landscape remains nearly still. Use the original panorama when motion is reduced or WebGL is unavailable. |
 
 Use the shared Chalk surface across the hero and biography so the light transition has no seam. Particles render behind the page and thin out around elements marked `data-particle-quiet`, so copy stays legible. Drive the main sequence from scroll position so it reverses. Ease changes to active media and keep timed fades short enough to finish after the reader pauses. Suspend the gallery and eagle render loops offscreen. With reduced motion, show the portrait, caption, poster images, static gallery dither and eagle artwork in ordinary document flow.

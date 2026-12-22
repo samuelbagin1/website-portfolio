@@ -15,7 +15,7 @@ A primary action has a 44 px minimum height, full radius, 20 px horizontal inset
 | Destructive | Destructive fill and its foreground | Destructive hover fill | Confirm a deletion in its own dialog |
 | Icon | Circular target and named glyph | Accent fill and visible outline | Previous, next, toggle theme |
 
-On the portfolio, navigation actions use a filled 48 px capsule with the arrow in a contrasting circle at its end. The arrow points right within the site, left to go back and up-right only when it leaves the site. On hover it slides out and a second arrow follows it in.
+On the portfolio, navigation actions are ghost buttons: a label and an arrow with a soft surface on hover. Cards carry the arrow alone in a filled 44 px circle. The arrow points right within the site, left to go back and up-right only when it leaves the site. On hover it slides out and a second arrow follows it in.
 
 Focus adds a 3 px ring with a 3 px offset. A toggle exposes `aria-pressed` and leaves its accessible name stable when possible. Disabled buttons use the native `disabled` attribute and a muted surface. A pending submission preserves the label width, prevents a repeated submission and announces “Sending…”. Re-enable it on failure. Use a neighbouring explanation when an unavailable action would otherwise be puzzling.
 
@@ -51,7 +51,7 @@ For live feedback, announce the result once. If validation moves focus to a fiel
 
 ## Portfolio patterns
 
-**Featured project.** Lead with uncropped 16:9 artwork in a 16 px frame. Keep the title, summary and a concrete outcome in live text beneath the artwork. Use two columns on wide screens and stack them below 640 px. Centre one filled capsule below the details. Make the whole card a single link, with the capsule as its visual action. [Homepage implementation](../src/App.js)
+**Featured project.** Lead with uncropped 16:9 artwork in a 16 px frame. Keep the title, summary and a concrete outcome in live text beneath the artwork. Use two columns on wide screens and stack them below 640 px. Centre one ghost action below the details. Make the whole card a single link, with the capsule as its visual action. [Homepage implementation](../src/App.js)
 
 **Preview reel.** Pair two equally sized 16:9 videos edge to edge inside one 18 px frame. Stack them below 640 px. Each clip links to its destination and has a named link and a trailing arrow. Decorative previews loop silently and inline when motion is enabled. Reserve the frame and provide poster art for reduced motion and unavailable playback. [Reel implementation](../src/landing/HomeReel.jsx)
 

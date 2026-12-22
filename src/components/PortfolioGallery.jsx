@@ -70,10 +70,7 @@ export default function PortfolioGallery({ collection, imageField, title, descri
           <X size={20} aria-hidden="true" />
         </button>
         {selected && (
-          <figure>
-            <img src={selected.src} alt={selected.label} />
-            {selected.caption && <figcaption>{selected.caption}</figcaption>}
-          </figure>
+          <img src={selected.src} alt={selected.label} />
         )}
       </dialog>
 
