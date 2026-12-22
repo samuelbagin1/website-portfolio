@@ -170,9 +170,9 @@ export default function App() {
           <img src={signature} width="1976" height="339" alt="" />
         </Link>
         <nav aria-label="Main navigation">
-          <Link to="/portfolio">Portfolio</Link>
-          <Link to="/skills">Skills</Link>
-          <Link className="home-pill" to="/contact">Contact</Link>
+          <Link to="/portfolio" data-label="Portfolio">Portfolio</Link>
+          <Link to="/skills" data-label="Skills">Skills</Link>
+          <Link className="home-pill" to="/contact" data-label="Contact">Contact</Link>
         </nav>
       </header>
 

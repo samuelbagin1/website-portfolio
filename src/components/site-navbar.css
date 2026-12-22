@@ -11,7 +11,7 @@
   --ink: #0f0f0f;
   z-index: 40;
   color: var(--paper);
-  font: 400 1rem/1.5 Satoshi, sans-serif;
+  font: 400 1rem/1.5 Satoshi, 'Satoshi Fallback', sans-serif;
 }
 
 .site-navbar a:focus-visible {

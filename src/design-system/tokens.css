@@ -47,7 +47,7 @@
   --glass-face: rgb(30 28 24 / 84%);
   --glass-text: var(--porcelain);
   --glass-edge: rgb(255 255 255 / 36%);
-  --font-ui: 'Satoshi', system-ui, sans-serif;
+  --font-ui: 'Satoshi', 'Satoshi Fallback', system-ui, sans-serif;
   --font-display: 'Instrument Serif', Georgia, serif;
   --type-caption: .8125rem;
   --type-label: .875rem;

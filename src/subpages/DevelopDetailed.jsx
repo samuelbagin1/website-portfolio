@@ -13,8 +13,9 @@ import { getDevelopSlug, getShortId } from "../lib/develop";
 export default function DevelopDetailed() {
   const { slugId = "" } = useParams();
   const navigate = useNavigate();
-  const { css } = useMarkdownTheme();
+  const { css, loading: themeLoading } = useMarkdownTheme();
   const { items: projects, loading, error, retry } = usePortfolioCollection("develop", "Failed to load project details.");
+  const pending = loading || (themeLoading && !error);
   const shortId = getShortId(slugId);
 
   const matches = useMemo(
@@ -86,11 +87,12 @@ export default function DevelopDetailed() {
       <Action to="/portfolio/develop" direction="back" className="editorial-back">
         Back to development projects
       </Action>
-      <PageIntro label="Case study" title={project ? project.title?.trim() || "Untitled project" : invalidProject ? "Project not found" : "Development project"}>
+      {/* The title and summary change the height of the intro, so it arrives with the project. */}
+      {!pending && <PageIntro label="Case study" title={project ? project.title?.trim() || "Untitled project" : invalidProject ? "Project not found" : "Development project"}>
         {project?.shortText && <p dir="auto">{project.shortText}</p>}
-      </PageIntro>
+      </PageIntro>}
 
-      <CollectionState loading={loading} error={error} retry={retry} name="project details">
+      <CollectionState loading={pending} error={error} retry={retry} name="project details">
         {project ? (
           <article className="editorial-case-study">
             {project.image && (

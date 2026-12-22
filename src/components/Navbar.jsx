@@ -22,9 +22,9 @@ export default function Navbar() {
           <img src={signature} width="1976" height="339" alt="" />
         </Link>
         <nav aria-label="Main navigation">
-          <NavLink to="/portfolio">Portfolio</NavLink>
-          <NavLink to="/skills">Skills</NavLink>
-          <NavLink className="home-pill" to="/contact">Contact</NavLink>
+          <NavLink to="/portfolio" data-label="Portfolio">Portfolio</NavLink>
+          <NavLink to="/skills" data-label="Skills">Skills</NavLink>
+          <NavLink className="home-pill" to="/contact" data-label="Contact">Contact</NavLink>
         </nav>
       </header>
     </>

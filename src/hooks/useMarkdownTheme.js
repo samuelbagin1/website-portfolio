@@ -19,7 +19,13 @@ export default function useMarkdownTheme() {
         if (!controller.signal.aborted) setLoading(false);
       });
 
-    return () => controller.abort();
+    // The article waits for its theme, but not for long.
+    const timeout = window.setTimeout(() => setLoading(false), 4000);
+
+    return () => {
+      window.clearTimeout(timeout);
+      controller.abort();
+    };
   }, []);
 
   return { css, setCss, loading };

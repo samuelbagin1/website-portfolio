@@ -1,29 +1,39 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Loader from './Loader';
 
-const BeholdWidget = ({id}) => {
+const source = 'https://w.behold.so/widget.js';
+
+export default function BeholdWidget({ id }) {
+  const feed = useRef(null);
+  const [pending, setPending] = useState(true);
+
   useEffect(() => {
-    // Check if script is already loaded
-    if (document.querySelector('script[src="https://w.behold.so/widget.js"]')) {
-      return;
-    }
-
-    // Create and append the script
+    if (document.querySelector(`script[src="${source}"]`)) return undefined;
     const script = document.createElement('script');
     script.type = 'module';
-    script.src = 'https://w.behold.so/widget.js';
+    script.src = source;
     document.head.appendChild(script);
-
-    // Cleanup function (optional)
-    return () => {
-      // Remove script when component unmounts if needed
-      const existingScript = document.querySelector('script[src="https://w.behold.so/widget.js"]');
-      if (existingScript) {
-        existingScript.remove();
-      }
-    };
+    return () => script.remove();
   }, []);
 
-  return <div data-behold-id={id}></div>;
-};
+  useEffect(() => {
+    const stop = () => setPending(false);
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.height > 50) stop();
+    });
+    observer.observe(feed.current);
+    // The script can be blocked. Don't promise photographs forever.
+    const timeout = window.setTimeout(stop, 20000);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timeout);
+    };
+  }, [id]);
 
-export default BeholdWidget;
+  return (
+    <>
+      <div ref={feed} key={id}><div data-behold-id={id} /></div>
+      {pending && <span className="media-loader home-gallery-loader"><Loader /></span>}
+    </>
+  );
+}

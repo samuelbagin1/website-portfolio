@@ -22,6 +22,17 @@
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <link rel="alternate" type="text/plain" href="%PUBLIC_URL%/llms.txt" title="LLM-readable site summary" />
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <!-- The three fonts every page opens with. Here they load alongside the script, not after it. -->
+    <link rel="preload" href="%PUBLIC_URL%/fonts/satoshi-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%PUBLIC_URL%/fonts/satoshi-bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%PUBLIC_URL%/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face { font-family: "Satoshi"; src: url("%PUBLIC_URL%/fonts/satoshi-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+      @font-face { font-family: "Satoshi"; src: url("%PUBLIC_URL%/fonts/satoshi-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+      @font-face { font-family: "Home Instrument Serif"; src: url("%PUBLIC_URL%/fonts/instrument-serif.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+      #boot-loader { position: fixed; inset: 0; width: 9rem; height: 9rem; margin: auto; animation: boot-in 300ms ease-out 200ms backwards; }
+      @keyframes boot-in { from { opacity: 0; } }
+    </style>
     <title>Samuel Bagin | AI &amp; Data Engineer, Web Developer</title>
   </head>
   <body>
@@ -29,6 +40,35 @@
       Samuel Bagin is a Slovakia-based AI and data engineer and web developer.
       View the public portfolio at /portfolio or contact Samuel at /contact.
     </noscript>
-    <div id="root"></div>
+    <div id="root">
+      <canvas id="boot-loader" width="288" height="288" aria-hidden="true"></canvas>
+    </div>
+    <script>
+      // The orb from src/components/Loader.jsx, for the moment before the app arrives.
+      // React replaces it with the page, which also ends the loop.
+      (function () {
+        var canvas = document.getElementById('boot-loader');
+        var context = canvas.getContext('2d');
+        var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!context) return;
+        function draw(now) {
+          if (!canvas.isConnected) return;
+          context.clearRect(0, 0, 288, 288);
+          context.fillStyle = '#f3f1ec';
+          for (var i = 0; i < 420; i++) {
+            var y = 1 - (i + 0.5) / 210;
+            var angle = i * 2.399963 + (still ? 0 : now * 0.0009);
+            var around = Math.sqrt(1 - y * y);
+            var near = Math.sin(angle) * around;
+            context.globalAlpha = 0.16 + 0.37 * (near + 1);
+            context.beginPath();
+            context.arc(144 + Math.cos(angle) * around * 90, 144 + y * 82 + near * 37, 1.2 + (i * 0.618034 % 1), 0, 6.2832);
+            context.fill();
+          }
+          if (!still) requestAnimationFrame(draw);
+        }
+        requestAnimationFrame(draw);
+      })();
+    </script>
   </body>
 </html>

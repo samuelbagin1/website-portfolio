@@ -1,5 +1,5 @@
 .samuelbagin {
-  --font-display: 'Home Instrument Serif', Georgia, serif;
+  --font-display: 'Home Instrument Serif', 'Instrument Serif Fallback', 'Instrument Serif Fallback Android', Georgia, serif;
 }
 
 .editorial-page {
@@ -234,6 +234,9 @@
   margin-bottom: .6rem;
   color: var(--foreground);
 }
+
+/* Every collection is taller than a screen, so what follows starts out of view. */
+.editorial-loading { min-height: 100svh; }
 
 .editorial-placeholder {
   display: grid;
