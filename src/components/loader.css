@@ -3,7 +3,7 @@
   display: block;
   width: 9rem;
   height: 9rem;
-  animation: loader-in 300ms ease-out 200ms backwards;
+  animation: loader-in 280ms var(--ease-out) 200ms backwards;
 }
 
 @keyframes loader-in {
@@ -30,5 +30,5 @@
   text-align: center;
 }
 
-.media-content { transition: opacity 240ms ease-out; }
+.media-content { transition: opacity 240ms var(--ease-out); }
 .media-content-pending { opacity: 0; }

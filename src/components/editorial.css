@@ -162,7 +162,7 @@
 }
 
 .editorial-category img {
-  transition: transform 400ms cubic-bezier(.2, .7, .2, 1), opacity 240ms ease-out;
+  transition: transform 280ms var(--ease-out), opacity 240ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -170,7 +170,7 @@
 }
 
 /* The press answers the finger at once, on every card that opens something. */
-:is(.editorial-category, .editorial-gallery-media) { transition: transform 160ms cubic-bezier(.23, 1, .32, 1); }
+:is(.editorial-category, .editorial-gallery-media) { transition: transform 160ms var(--ease-out); }
 :is(.editorial-category, .editorial-gallery-media):active { transform: scale(.985); }
 
 .category-graphic {
@@ -269,9 +269,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .editorial-main :is(.editorial-category, .editorial-category img, .editorial-channel, .editorial-gallery-media) {
-    transition: none;
-  }
+  .editorial-main :is(.editorial-category, .editorial-gallery-media) { transition: none; }
+  .editorial-main .editorial-category img { transition: opacity 240ms var(--ease-out); }
 
   :is(.editorial-category, .editorial-gallery-media):active { transform: none; }
 

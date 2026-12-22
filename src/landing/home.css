@@ -51,34 +51,61 @@
   }
 }
 
+/* The bar always spans the page. Its surface is clipped to a pill until it docks, and
+   the links slide with it, so docking never lays the page out again. */
 .home-nav {
+  --nav-side: 7.5dvw;
+  --nav-pad: clamp(13px, 2vw, 28px);
+  --nav-dock-pad: max(var(--nav-pad), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --nav-shift: calc(var(--nav-side) + var(--nav-pad) - var(--nav-dock-pad));
+  --nav-top: 14px;
   position: fixed;
-  top: 14px;
-  inset-inline: calc((100% - 85dvw) / 2);
+  top: 0;
+  inset-inline: 0;
   z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 61px;
-  padding-inline: clamp(13px, 2vw, 28px);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 16%);
-  border-radius: 999px;
+  height: 65px;
+  padding-inline: var(--nav-dock-pad);
+  pointer-events: none;
+}
+
+.home-nav::before,
+.home-nav::after {
+  position: absolute;
+  z-index: -1;
+  content: '';
+}
+
+.home-nav::before {
+  inset: 0 0 -10px;
+  clip-path: inset(var(--nav-top) var(--nav-side) calc(14px - var(--nav-top)) round 31px);
   background: rgb(28 27 26 / 84%);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
-  transition-property: height, inset-inline, border-radius, top;
-  transition-duration: 740ms;
-  transition-timing-function: ease-in-out;
+  transition: clip-path 420ms var(--ease-in-out);
 }
 
-.home-nav.docked {
-  top: 0;
-  inset-inline: 0;
-  height: 65px;
-  padding-inline: max(clamp(13px, 2vw, 28px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
-  box-shadow: none;
-  border-radius: 0;
+/* The pill's hairline edge. It has no docked shape, so it only fades. */
+.home-nav::after {
+  inset: var(--nav-top) var(--nav-side) calc(4px - var(--nav-top));
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 31px;
+  transition: opacity 200ms ease 260ms;
 }
+
+.home-nav > * {
+  pointer-events: auto;
+  transition: transform 420ms var(--ease-in-out);
+}
+
+.home-nav > .home-brand { transform: translate(var(--nav-shift), calc(var(--nav-top) - 2px)); }
+.home-nav > nav { transform: translate(calc(-1 * var(--nav-shift)), calc(var(--nav-top) - 2px)); }
+
+.home-nav.docked::before { clip-path: inset(0 0 10px round 0px); }
+.home-nav.docked::after { opacity: 0; transition: opacity 80ms ease; }
+.home-nav.docked > * { transform: none; }
 
 .home-brand {
   display: flex;
@@ -120,7 +147,8 @@
   .home-nav nav a:hover { text-decoration: underline; }
 }
 
-.home-nav a { transition: opacity 120ms ease-out; -webkit-touch-callout: none; }
+.home-nav nav a { transition: opacity 120ms var(--ease-out); }
+.home-nav a { -webkit-touch-callout: none; }
 .home-nav a:active { opacity: .6; }
 
 .home-nav .home-pill {
@@ -382,8 +410,8 @@
   }
 
   .home-nav {
-    top: 10px;
-    inset-inline: calc((100% - 92dvw) / 2);
+    --nav-side: 4dvw;
+    --nav-top: 10px;
   }
 
   .home-brand img { width: clamp(78px, 25.5vw, 104px); }
@@ -417,5 +445,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-nav { transition: none; }
+  .home-nav::before, .home-nav > * { transition: none; }
 }

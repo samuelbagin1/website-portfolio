@@ -183,6 +183,9 @@ export function mountParticleWorld({ canvas, root, hero, heading, handsFrame, ha
   const scale = new THREE.Vector3();
   const nudge = new THREE.Vector2();
   const pointer = { x: 0, y: 0, active: false };
+  // Written on the element that reads them. On the root they would restyle the whole page.
+  const backdrop = root.querySelector('.home-backdrop').style;
+  const caption = root.querySelector('.particle-hero__caption').style;
   let shapes = [];
   let count = 0;
   let segment = -1;
@@ -364,10 +367,10 @@ export function mountParticleWorld({ canvas, root, hero, heading, handsFrame, ha
     camera.lookAt(0, 0, 0);
     camera.rotateZ(velocity * 0.035 * smooth(0.2, 1, stage));
 
-    root.style.setProperty('--hero-darkness', 1 - daylight);
-    root.style.setProperty('--hero-panel-scale', 1 + 0.35 * smooth(0, 0.36, progress));
-    root.style.setProperty('--hero-panel-opacity', 1 - smooth(0.12, 0.34, progress));
-    root.style.setProperty('--orb-caption', smooth(0.84, 0.96, progress));
+    backdrop.setProperty('--hero-darkness', 1 - daylight);
+    backdrop.setProperty('--hero-panel-scale', 1 + 0.35 * smooth(0, 0.36, progress));
+    backdrop.setProperty('--hero-panel-opacity', 1 - smooth(0.12, 0.34, progress));
+    caption.setProperty('--orb-caption', smooth(0.84, 0.96, progress));
     renderer.render(scene, camera);
   }
 
@@ -397,8 +400,8 @@ export function mountParticleWorld({ canvas, root, hero, heading, handsFrame, ha
       window.removeEventListener('pointermove', onPointer);
       document.documentElement.removeEventListener('pointerleave', onLeave);
       canvas.removeEventListener('webglcontextlost', onContextLost);
-      ['--hero-darkness', '--hero-panel-scale', '--hero-panel-opacity', '--orb-caption']
-        .forEach(name => root.style.removeProperty(name));
+      ['--hero-darkness', '--hero-panel-scale', '--hero-panel-opacity'].forEach(name => backdrop.removeProperty(name));
+      caption.removeProperty('--orb-caption');
       geometry.dispose();
       texture.dispose();
       material.dispose();

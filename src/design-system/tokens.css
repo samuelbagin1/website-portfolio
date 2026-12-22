@@ -87,7 +87,7 @@
   --duration-press: 100ms;
   --duration-state: 180ms;
   --duration-panel: 260ms;
-  --ease-out: cubic-bezier(.2,.7,.2,1);
+  --ease-out: cubic-bezier(.23,1,.32,1);
   --layer-sticky: 10;
   --nav-height: 61px;
   --nav-docked-height: 65px;
