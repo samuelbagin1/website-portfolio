@@ -51,7 +51,7 @@ export default function PortfolioGallery({ collection, imageField, title, descri
                     <LoadingMedia src={image.src} alt="" decoding="async" loading={index === 0 ? 'eager' : 'lazy'} />
                     <span className="editorial-gallery-expand" aria-hidden="true"><Maximize2 size={17} /></span>
                   </button>
-                  {showCaptions && image.caption && <figcaption>{image.caption}</figcaption>}
+                  {showCaptions && image.caption && <figcaption dir="auto">{image.caption}</figcaption>}
                 </figure>
               </li>
             ))}

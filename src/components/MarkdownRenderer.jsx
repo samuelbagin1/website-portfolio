@@ -24,6 +24,14 @@ function SafeImage({ src = "", alt = "", ...props }) {
   return isSafe ? <img {...props} src={src} alt={alt} loading="lazy" /> : null;
 }
 
+function ScrollableTable(props) {
+  return (
+    <div className="markdown-table" role="region" aria-label="Table" tabIndex={0}>
+      <table {...props} />
+    </div>
+  );
+}
+
 export default function MarkdownRenderer({ children = "", css, className }) {
   const { scopedCss, custom } = resolveMarkdownTheme(css);
 
@@ -41,6 +49,7 @@ export default function MarkdownRenderer({ children = "", css, className }) {
             overrides: {
               a: SafeLink,
               img: SafeImage,
+              table: ScrollableTable,
             },
           }}
         >

@@ -10,7 +10,8 @@ const description = 'Selected video, motion, and editing work by Samuel Bagin.';
 const schema = createWebPageSchema({ path, name: 'Video Portfolio | Samuel Bagin', description, type: 'CollectionPage' });
 
 export default function Video() {
-  const { items: videos, loading, error, retry } = usePortfolioCollection('video', 'Failed to load videos.');
+  const { items, loading, error, retry } = usePortfolioCollection('video', 'Failed to load videos.');
+  const videos = items.filter(video => video.linkText);
 
   return (
     <SitePage seo={<Seo title="Video Portfolio | Samuel Bagin" description={description} path={path} schema={schema} />}>

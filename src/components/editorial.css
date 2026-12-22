@@ -14,6 +14,7 @@
   margin-inline: auto;
   min-height: 85svh;
   padding-block: clamp(8rem, 13vw, 12rem) clamp(6rem, 12vw, 11rem);
+  overflow-wrap: anywhere;
 }
 
 .editorial-main :is(a, button):focus-visible {
@@ -339,12 +340,12 @@
 }
 
 /* Ghost actions have no visible edge, so their text lines up with the copy above. */
-.editorial-main :is(.editorial-back, .editorial-project:not(.editorial-project-feature) .action) { margin-inline-start: -1.125rem; }
+.editorial-main :is(.editorial-back, .editorial-status .action, .editorial-project:not(.editorial-project-feature) .action) { margin-inline-start: -1.125rem; }
 .editorial-project .action { white-space: nowrap; }
 @media (max-width: 44rem) {
   .editorial-main .editorial-project-feature .action { margin-inline-start: -1.125rem; }
 }
-.editorial-back { margin-bottom: clamp(2rem, 5vw, 4rem); }
+.editorial-back { text-align: start; margin-bottom: clamp(2rem, 5vw, 4rem); }
 
 .editorial-case-cover { background: var(--secondary); }
 .editorial-case-cover img { object-fit: contain; }
@@ -363,6 +364,10 @@
   overflow-x: auto;
   overflow-wrap: anywhere;
 }
+
+/* Tables keep whole words and scroll on their own instead of squeezing columns. */
+.markdown-table { overflow-x: auto; }
+.markdown-table :is(td, th) { overflow-wrap: normal; }
 
 .develop-markdown-custom {
   padding: clamp(1.25rem, 4vw, 2.5rem);

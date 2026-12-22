@@ -20,7 +20,7 @@ export default function Develop() {
       itemListElement: projects.map((project, index) => ({
         '@type': 'ListItem',
         position: index + 1,
-        name: project.title,
+        name: project.title || 'Untitled project',
         url: getAbsoluteUrl(`${path}/${getDevelopSlug(project)}`),
       })),
     },
@@ -38,6 +38,7 @@ export default function Develop() {
           <div className="editorial-projects">
             {projects.map((project, index) => {
               const slug = getDevelopSlug(project);
+              const name = project.title?.trim() || 'Untitled project';
               return (
                 <article className={index === 0 ? 'editorial-project editorial-project-feature' : 'editorial-project'} key={project._id || slug}>
                   {project.image && (
@@ -47,12 +48,12 @@ export default function Develop() {
                   )}
                   <div className="editorial-project-copy">
                     <div>
-                      <h2>{project.title}</h2>
-                      {project.shortText && <p>{project.shortText}</p>}
+                      <h2 dir="auto">{name}</h2>
+                      {project.shortText && <p dir="auto">{project.shortText}</p>}
                     </div>
                     <Action
                       to={`${path}/${slug}`}
-                      aria-label={`Read case study: ${project.title}`}
+                      aria-label={`Read case study: ${name}`}
                     >
                       Read case study
                     </Action>

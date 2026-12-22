@@ -26,7 +26,7 @@ export default function DevelopDetailed() {
   const canonicalPath = project
     ? `/portfolio/develop/${getDevelopSlug(project)}`
     : `/portfolio/develop/${slugId}`;
-  const seoTitle = project ? `${project.title} | Samuel Bagin` : "Development Project | Samuel Bagin";
+  const seoTitle = project?.title ? `${project.title} | Samuel Bagin` : "Development Project | Samuel Bagin";
   const seoDescription = project?.shortText || "Read a software project case study and technical notes by Samuel Bagin.";
   const projectSchema = useMemo(() => {
     if (!project) return null;
@@ -86,8 +86,8 @@ export default function DevelopDetailed() {
       <Action to="/portfolio/develop" direction="back" className="editorial-back">
         Back to development projects
       </Action>
-      <PageIntro label="Case study" title={project?.title || (invalidProject ? "Project not found" : "Development project")}>
-        {project?.shortText && <p>{project.shortText}</p>}
+      <PageIntro label="Case study" title={project ? project.title?.trim() || "Untitled project" : invalidProject ? "Project not found" : "Development project"}>
+        {project?.shortText && <p dir="auto">{project.shortText}</p>}
       </PageIntro>
 
       <CollectionState loading={loading} error={error} retry={retry} name="project details">
@@ -98,9 +98,11 @@ export default function DevelopDetailed() {
                 <LoadingMedia src={project.image} alt="" decoding="async" />
               </div>
             )}
-            <div className="editorial-case-copy">
-              <MarkdownRenderer css={css}>{project.text}</MarkdownRenderer>
-            </div>
+            {project.text?.trim() && (
+              <div className="editorial-case-copy">
+                <MarkdownRenderer css={css}>{project.text}</MarkdownRenderer>
+              </div>
+            )}
             {project.linkText && (
               <div className="editorial-page-actions">
                 <Action href={project.linkText} direction="external" target="_blank" rel="noopener noreferrer">
