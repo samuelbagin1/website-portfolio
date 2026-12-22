@@ -37,8 +37,8 @@ function showDockedState(docked, reducedMotion) {
 | Orb | The cloud gathers into an orb, the camera enters it and the background lifts to paper. The orb settles beside the caption. |
 | Portrait | The orb becomes a tilted ring turning around the portrait. |
 | Featured project | The ring opens into a 3D knowledge graph on both sides of the card. |
-| Preview reel | The graph unrolls into two strips of film that run behind the videos with the scroll. |
-| Photography | The film becomes an orange sun and sea that meet the sunset photograph at its top edge, then fade out. |
+| Preview reel | The graph settles into rows of ridgelines: mountains on both sides, a valley behind the videos. |
+| Photography | The mountains become an orange sun and sea that meet the sunset photograph at its top edge, then fade out. |
 | Photographs | Images arrive behind ribbed glass that clears from top to bottom. The glass returns softly around a mouse. |
 | Eagle footer | Load the Three.js depth mesh when it enters view. The whole wings flex while the landscape remains nearly still. Use the original panorama when motion is reduced or WebGL is unavailable. |
 

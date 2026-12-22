@@ -204,52 +204,33 @@ export function graphShape(count) {
   });
 }
 
-const filmFrame = 0.56;
-const filmHole = filmFrame / 5;
+const ridgeRows = 30;
+export const ridgeTilt = 0.42;
 
-// Bends a flat strip (u along it, v from -1 to 1 across it) through space.
-function filmPoint(u, v, far) {
-  const twist = 0.55 * Math.sin(u * 1.25 + (far ? 2.2 : 0.4));
-  const across = v * 0.19;
-  const y = far ? -0.34 * Math.sin(u * 1.5 + 0.6) - 0.1 * u : 0.3 * Math.sin(u * 1.35) + 0.1 * u;
-  const z = (far ? -0.85 : 0) + 0.38 * Math.cos(u * 1.1);
-  return [u, y + across * Math.cos(twist), z + across * Math.sin(twist)];
+function ridgeHeight(x, z) {
+  // A valley down the middle leaves room for the card. Mountains rise on both sides.
+  const side = Math.max(0, Math.min(1, (Math.abs(x + 0.12 * Math.sin(z * 2)) - 0.45) / 1.1));
+  const mass = side * side * (3 - 2 * side);
+  const peaks = 0.5 + 0.5 * Math.sin(x * 2.7 + z * 1.6 + 0.8) * Math.cos(z * 2.1 - x * 0.9);
+  const crags = Math.abs(Math.sin(x * 6.1 + z * 2.3)) * 0.2 + Math.abs(Math.sin(x * 12.7 - z * 3.1)) * 0.08;
+  return mass * (peaks * 0.85 + crags) + 0.035 * Math.sin(x * 4 + z * 5);
 }
 
-/** Two strips of film, one behind the other, long enough to run past the screen edges. */
-export function filmShape(count) {
-  return build(count, 57, random => {
-    const far = random() < 0.32;
-    const kind = random();
-    const side = random() < 0.5 ? -1 : 1;
-    const thin = (random() - 0.5) * 0.018;
-    let u = (random() - 0.5) * 5.6;
-    let v;
-    let light;
-    if (kind < 0.24) {
-      v = side * (1 + thin);
-      light = 0.85;
-    } else if (kind < 0.54) {
-      // Walk the outline of one sprocket hole.
-      const centre = (Math.floor(u / filmHole) + 0.5) * filmHole;
-      const angle = random() * tau;
-      const corner = Math.max(Math.abs(Math.cos(angle)), Math.abs(Math.sin(angle))) ** 0.8;
-      u = centre + Math.cos(angle) / corner * filmHole * 0.27;
-      v = side * (0.81 + Math.sin(angle) / corner * 0.095);
-      light = 0.8;
-    } else if (kind < 0.63) {
-      v = side * (0.62 + thin);
-      light = 0.7;
-    } else if (kind < 0.73) {
-      u = Math.round(u / filmFrame) * filmFrame + (random() < 0.5 ? -1 : 1) * 0.014;
-      v = (random() * 2 - 1) * 0.62;
-      light = 0.7;
-    } else {
-      // Exposed frames alternate between dense and thin grain.
-      v = (random() * 2 - 1) * 0.6;
-      light = Math.abs(Math.floor(u / filmFrame)) % 2 ? 0.6 : 0.22;
-    }
-    return [...filmPoint(u, v, far), light * (far ? 0.5 : 1)];
+/** Mountains drawn as rows of ridgelines, like a printed relief. */
+export function ridgeShape(count) {
+  const depthOf = row => 1.1 - row / (ridgeRows - 1) * 3;
+  // Height on screen at the resting tilt, used to hide lines behind nearer slopes.
+  const lift = (x, z) => ridgeHeight(x, z) * Math.cos(ridgeTilt) - z * Math.sin(ridgeTilt);
+  return build(count, 57, (random, index) => {
+    const row = index % ridgeRows;
+    // Even spacing keeps each row a clean line. The small jitter avoids visible columns.
+    const x = ((index + random() * ridgeRows * 0.6) / count - 0.5) * 5.4;
+    const z = depthOf(row);
+    const height = lift(x, z);
+    let hidden = false;
+    for (let nearer = 0; nearer < row && !hidden; nearer++) hidden = lift(x, depthOf(nearer)) > height;
+    const edge = Math.min(1, (2.7 - Math.abs(x)) / 0.5);
+    return [x, ridgeHeight(x, z), z, hidden ? 0 : (0.85 - 0.5 * row / ridgeRows) * edge];
   });
 }
 
