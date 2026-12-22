@@ -98,49 +98,21 @@
   pointer-events: none;
 }
 
-/* Smoked glass without an outline. Paper rises through it on hover. */
 .hero-cue {
-  position: relative;
-  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  min-height: 52px;
-  padding: 0 24px 0 26px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 10%);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  min-height: 48px;
+  padding-inline: 16px;
   color: var(--paper);
   font-size: .9375rem;
-  transition: color 260ms ease, transform 160ms cubic-bezier(.23, 1, .32, 1);
-}
-
-.hero-cue::before {
-  position: absolute;
-  z-index: -1;
-  inset: -1px;
-  border-radius: 50% 50% 0 0 / 60% 60% 0 0;
-  background: var(--paper);
-  transform: translateY(102%);
-  transition: transform 420ms cubic-bezier(.23, 1, .32, 1), border-radius 420ms cubic-bezier(.23, 1, .32, 1);
-  content: '';
+  transition: opacity 180ms ease;
 }
 
 .hero-cue svg { animation: hero-cue-drop 2.6s cubic-bezier(.65, 0, .2, 1) infinite; }
-.hero-cue:active { transform: scale(.97); }
-.hero-cue:focus-visible { color: var(--ink); }
-.samuel-home .hero-cue:focus-visible { outline-color: var(--paper); }
-
-.hero-cue:focus-visible::before {
-  border-radius: 0;
-  transform: none;
-}
 
 @media (hover: hover) and (pointer: fine) {
-  .hero-cue:hover { color: var(--ink); }
-  .hero-cue:hover::before { border-radius: 0; transform: none; }
+  .hero-cue:hover { opacity: .7; }
 }
 
 @keyframes hero-cue-drop {
@@ -200,6 +172,6 @@
     transform: none;
   }
 
-  .hero-cue, .hero-cue::before { transition: none; }
+  .hero-cue { transition: none; }
   .hero-cue svg { animation: none; }
 }

@@ -17,25 +17,34 @@ const vertexShader = `
   attribute vec2 rest; // size and part of the opening picture
   uniform mat4 uFrom, uTo;
   uniform vec2 uFromStyle, uToStyle, uView, uPointer;
-  uniform float uMix, uTime, uDepth, uRatio, uDrift, uVelocity, uPointerForce, uAlpha, uStage, uGap;
+  uniform float uMix, uTime, uDepth, uRatio, uDrift, uVelocity, uPointerForce, uAlpha, uStage;
   uniform vec4 uQuiet[QUIET_COUNT];
   varying float vAlpha;
   varying float vSize;
   varying float vGlyph;
   varying float vIsGlyph;
 
-  // Keeps the opening alive at rest. Slow and only a few pixels, felt more than seen.
+  // Resting motion of the opening picture, in CSS pixels. The arms sway from the
+  // screen edges toward the fingertips. The title shimmers as a wave passes through it.
+  float shimmer(vec3 point) {
+    float wave = point.x / uView.x + 0.5;
+    return sin(wave * 13.0 - uTime * 0.912 + (uView.y * 0.5 - point.y) * 0.011);
+  }
+
   vec3 idle(vec3 point) {
-    float unit = uView.y / 900.0;
     if (rest.y > 1.5) {
-      vec2 at = point.xy / unit;
-      point.y += unit * sin(at.x * 0.0105 - uTime * 0.34) * 1.7;
-      point.x += unit * sin(at.y * 0.05 + at.x * 0.004 + uTime * 0.29) * 1.2;
+      float drift = sin(seed.x + uTime * 1.2);
+      float ripple = shimmer(point);
+      point.x += drift * 1.45 + ripple;
+      point.y -= ripple * 2.8 + drift * 1.25;
     } else if (abs(rest.y) > 0.5) {
-      // The arm stays anchored at the screen edge, so movement grows toward the fingertips.
-      float reach = clamp(1.0 - abs(point.x - uGap) / (uView.x * 0.52), 0.0, 1.0);
-      point.y += unit * sin(uTime * 0.31 + rest.y * 1.1 - reach) * 4.5 * reach * reach;
-      point.x += unit * rest.y * sin(uTime * 0.23) * 2.5 * reach;
+      float hand = uTime * 0.52;
+      float wave = point.x / uView.x + 0.5;
+      float reach = 1.0 - abs(wave - 0.5) * 2.0;
+      float flex = sin(hand + (rest.y > 0.0 ? 1.4 : 0.0)) * reach;
+      float swell = sin(wave * 13.0 - hand + (uView.y * 0.5 - point.y) * 0.011);
+      point.x += sin(seed.x + hand) * 1.15 + flex * 8.0;
+      point.y -= flex * 10.0 + swell * 1.9;
     }
     return point;
   }
@@ -81,7 +90,8 @@ const vertexShader = `
       vec2 outside = max(abs(screen - uQuiet[index].xy) - uQuiet[index].zw, 0.0);
       clear = min(clear, mix(0.05, 1.0, smoothstep(6.0, 120.0, length(outside))));
     }
-    vAlpha = mix(from.w, to.w, blend) * uAlpha * nearFade * depthFade * clear;
+    float glow = uStage < 1.0 && rest.y > 1.5 ? 0.79 + 0.21 * shimmer(from.xyz) : 1.0;
+    vAlpha = mix(from.w * glow, to.w, blend) * uAlpha * nearFade * depthFade * clear;
     vAlpha = min(vAlpha, 1.0) / (1.0 + max(0.0, vSize - 18.0) * 0.05);
   }
 `;
@@ -146,7 +156,7 @@ export function mountParticleWorld({ canvas, root, hero, heading, handsFrame, ha
     uView: value(new THREE.Vector2()), uPointer: value(new THREE.Vector2(9999, 9999)),
     uColor: value(new THREE.Vector3()), uGlyphs: value(texture),
     uMix: value(0), uTime: value(0), uDepth: value(1), uRatio: value(1), uDrift: value(0), uVelocity: value(0),
-    uPointerForce: value(0), uQuiet: value((quietZones.length ? quietZones : [null]).map(() => new THREE.Vector4(0, 0, -1e5, -1e5))), uAlpha: value(1), uStage: value(0), uGap: value(0),
+    uPointerForce: value(0), uQuiet: value((quietZones.length ? quietZones : [null]).map(() => new THREE.Vector4(0, 0, -1e5, -1e5))), uAlpha: value(1), uStage: value(0),
   };
   const material = new THREE.ShaderMaterial({
     defines: { QUIET_COUNT: uniforms.uQuiet.value.length },
@@ -216,8 +226,6 @@ export function mountParticleWorld({ canvas, root, hero, heading, handsFrame, ha
       rest.set([pixel, part], index * 2);
     }
     geometry.setAttribute('rest', new THREE.BufferAttribute(rest, 2));
-    const frame = handsFrame.getBoundingClientRect();
-    uniforms.uGap.value = frame.left - stage.left + frame.width * gap.x - width / 2;
     geometry.setAttribute('position', shapes[stages.opening]);
     segment = -1;
   }
@@ -334,7 +342,7 @@ export function mountParticleWorld({ canvas, root, hero, heading, handsFrame, ha
     uniforms.uMix.value = blend;
     uniforms.uTime.value = time;
     uniforms.uAlpha.value = alpha * lerp(1, 1.35, daylight);
-    uniforms.uDrift.value = lerp(0.35, 5, smooth(0, 1, stage)) * (1 - 0.6 * smooth(1.4, 2, stage));
+    uniforms.uDrift.value = lerp(0, 5, smooth(0, 1, stage)) * (1 - 0.6 * smooth(1.4, 2, stage));
     uniforms.uVelocity.value = Math.abs(velocity) * smooth(0.5, 1, stage);
     // Copy stays legible because particles thin out around it.
     quietRanges.forEach((range, index) => {

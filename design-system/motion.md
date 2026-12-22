@@ -33,7 +33,7 @@ function showDockedState(docked, reducedMotion) {
 
 | Moment | Behavior |
 | --- | --- |
-| Opening hero | Dithered hands and type rest on a dark stage. Scroll flies the camera through the gap between the fingertips. Particles near the lens turn into characters. At rest the hands and title drift slowly by a few pixels, just enough to feel alive. |
+| Opening hero | Dithered hands and type rest on a dark stage. Scroll flies the camera through the gap between the fingertips. Particles near the lens turn into characters. At rest the arms sway by up to 10 px over about 12 seconds and a 3 px wave shimmers through the title. |
 | Orb | The cloud gathers into an orb, the camera enters it and the background lifts to paper. The orb settles beside the caption. |
 | Portrait | The orb becomes a tilted ring turning around the portrait. |
 | Featured project | The ring opens into a 3D knowledge graph on both sides of the card. |

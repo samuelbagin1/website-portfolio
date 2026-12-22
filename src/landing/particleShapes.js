@@ -89,7 +89,7 @@ export function sampleOpening(heading, handsFrame, handSamples, stage) {
   const frame = handsFrame.getBoundingClientRect();
   const scale = frame.width / 840;
   const title = sampleTitle(heading, stage, width, cell * 1.19).map(({ x, y, light }) => ({
-    x: x - width / 2, y: height / 2 - y, z: 0, light, pixel: cell * 0.84, part: 2,
+    x: x - width / 2, y: height / 2 - y, z: 0, light, pixel: cell, part: 2,
   }));
   // Highlights sit nearer the camera, which gives the flat painting relief in the fly-through.
   const hands = handSamples.map(({ x, y, light }) => ({
