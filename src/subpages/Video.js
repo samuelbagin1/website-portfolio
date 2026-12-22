@@ -13,6 +13,7 @@ export default function Video() {
 
   return (
     <SitePage seo={<Seo title="Video Portfolio | Samuel Bagin" description={description} path={path} schema={schema} />}>
+      <Action to="/portfolio" direction="back" className="editorial-back">Portfolio</Action>
       <PageIntro title="Video and motion">
         <p>Selected films, edits, and motion graphics.</p>
       </PageIntro>

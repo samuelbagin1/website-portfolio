@@ -15,7 +15,7 @@ A primary action has a 44 px minimum height, full radius, 20 px horizontal inset
 | Destructive | Destructive fill and its foreground | Destructive hover fill | Confirm a deletion in its own dialog |
 | Icon | Circular target and named glyph | Accent fill and visible outline | Previous, next, toggle theme |
 
-On the portfolio, navigation actions are ghost buttons: a label and an arrow with a soft surface on hover. Cards carry the arrow alone in a filled 44 px circle. The arrow points right within the site, left to go back and up-right only when it leaves the site. On hover it slides out and a second arrow follows it in.
+On the portfolio, navigation actions are ghost buttons: a label and an arrow with a soft surface on hover. Cards carry the arrow alone in a 44 px circle: filled over imagery, secondary (a soft tint) beside text and centred on it. Every portfolio section opens with a back action to Portfolio. The arrow points right within the site, left to go back and up-right only when it leaves the site. On hover it slides out and a second arrow follows it in.
 
 Focus adds a 3 px ring with a 3 px offset. A toggle exposes `aria-pressed` and leaves its accessible name stable when possible. Disabled buttons use the native `disabled` attribute and a muted surface. A pending submission preserves the label width, prevents a repeated submission and announces “Sending…”. Re-enable it on failure. Use a neighbouring explanation when an unavailable action would otherwise be puzzling.
 

@@ -86,6 +86,17 @@
 
 .action-arrow-card { width: 44px; height: 44px; }
 
+/* Quieter than the filled circle, for cards where the arrow sits on the page. */
+.action-arrow-secondary {
+  background: color-mix(in srgb, var(--action-fill) 8%, transparent);
+  color: var(--action-fill);
+  transition: background-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(a, button):hover .action-arrow-secondary { background: color-mix(in srgb, var(--action-fill) 15%, transparent); }
+}
+
 @media (hover: hover) and (pointer: fine) {
   :is(a, button):hover .action-arrow svg:first-child {
     transform: translate(calc(var(--exit-x) * 36px), calc(var(--exit-y) * 36px));

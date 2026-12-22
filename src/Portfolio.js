@@ -53,7 +53,7 @@ export default function Portfolio() {
                 <h2>{title}</h2>
                 <p>{detail}</p>
               </div>
-              <ActionArrow className="action-arrow-card" />
+              <ActionArrow className="action-arrow-card action-arrow-secondary" />
             </div>
           </Link>
         ))}

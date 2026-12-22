@@ -28,6 +28,7 @@ export default function Develop() {
 
   return (
     <SitePage seo={<Seo title={title} description={description} path={path} schema={projectSchema} />}>
+      <Action to="/portfolio" direction="back" className="editorial-back">Portfolio</Action>
       <PageIntro label="Development" title="Engineering projects">
         <p>AI, data, and web projects with case studies and implementation notes.</p>
       </PageIntro>

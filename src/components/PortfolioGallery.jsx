@@ -32,6 +32,7 @@ export default function PortfolioGallery({ collection, imageField, title, descri
 
   return (
     <SitePage seo={<Seo title={pageTitle} description={description} path={path} schema={schema} />}>
+      <Action to="/portfolio" direction="back" className="editorial-back">Portfolio</Action>
       <PageIntro title={title}><p>{description}</p></PageIntro>
 
       <CollectionState loading={loading} error={error} retry={retry} name="images">
