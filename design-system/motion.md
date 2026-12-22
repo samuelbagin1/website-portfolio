@@ -33,14 +33,16 @@ function showDockedState(docked, reducedMotion) {
 
 | Moment | Behavior |
 | --- | --- |
-| Opening hero | Dithered hands and type share a dark stage. The title stays level while its particles shimmer. The panel follows scroll until 75% scale, then finishes closing in 520 ms. |
-| Orb and portrait | The hands and title gather into one orb. The background gradually lifts to paper as the orb moves left and the caption appears. The orb contracts before releasing particles toward the portrait. |
-| Featured project | The portrait halo contracts into a single moving cluster. It arrives at the top centre of the card and spreads in both directions along the rounded perimeter. |
-| Between cards | Keep changing outlines attached to their own card edges. At most one centred grayscale stream pours between the project, reel and sunset. Its 20% opacity setting keeps it secondary to the work. |
-| Photography | Disperse a faint orange field near the sunset. Let warm grains fall from the lower image edge and dissolve into the dither behind the collage. Keep the photo foreground opaque. |
+| Opening hero | Dithered hands and type rest on a dark stage. Scroll flies the camera through the gap between the fingertips. Particles near the lens turn into characters. |
+| Orb | The cloud gathers into an orb, the camera enters it and the background lifts to paper. The orb settles beside the caption. |
+| Portrait | The orb becomes a tilted ring turning around the portrait. |
+| Featured project | The ring opens into a 3D knowledge graph on both sides of the card. |
+| Preview reel | The graph closes into a nine-bladed lens iris behind the videos. |
+| Photography | The iris becomes an orange sun and sea that meet the sunset photograph at its top edge, then fade out. |
+| Photographs | Images arrive as ASCII and resolve from top to bottom. A mouse turns a small area back into characters. |
 | Eagle footer | Load the Three.js depth mesh when it enters view. The whole wings flex while the landscape remains nearly still. Use the original panorama when motion is reduced or WebGL is unavailable. |
 
-Use the shared Chalk surface across the hero and biography so the light transition has no seam. Drive the main sequence from scroll position so it reverses. Ease changes to active media and keep timed fades short enough to finish after the reader pauses. Suspend the gallery and eagle render loops offscreen. With reduced motion, show the portrait, caption, poster images, static gallery dither and eagle artwork in ordinary document flow.
+Use the shared Chalk surface across the hero and biography so the light transition has no seam. Particles render behind the page and thin out around elements marked `data-particle-quiet`, so copy stays legible. Drive the main sequence from scroll position so it reverses. Ease changes to active media and keep timed fades short enough to finish after the reader pauses. Suspend the gallery and eagle render loops offscreen. With reduced motion, show the portrait, caption, poster images, static gallery dither and eagle artwork in ordinary document flow.
 
 ## Using Emil Kowalski’s skills
 

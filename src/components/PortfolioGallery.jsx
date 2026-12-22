@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, Maximize2, X } from 'lucide-react';
+import { Maximize2, X } from 'lucide-react';
 import Seo, { createWebPageSchema } from './Seo';
+import Action from './Action';
 import SitePage, { PageIntro } from './SitePage';
 import CollectionState from './CollectionState';
 import usePortfolioCollection from '../hooks/usePortfolioCollection';
@@ -78,7 +78,7 @@ export default function PortfolioGallery({ collection, imageField, title, descri
       </dialog>
 
       <div className="editorial-page-actions">
-        <Link className="editorial-action" to="/portfolio"><ArrowLeft aria-hidden="true" size={16} /> Back to portfolio</Link>
+        <Action to="/portfolio" direction="back">Back to portfolio</Action>
       </div>
     </SitePage>
   );

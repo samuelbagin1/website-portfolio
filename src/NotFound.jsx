@@ -1,6 +1,5 @@
-import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
 import Seo from './components/Seo';
+import Action from './components/Action';
 import SitePage, { PageIntro } from './components/SitePage';
 
 const seo = (
@@ -18,7 +17,7 @@ export default function NotFound() {
       <PageIntro label="404" title="Page not found">
         <p>This address does not point to a public portfolio page.</p>
       </PageIntro>
-      <Link to="/" className="editorial-action">Return home <ArrowUpRight aria-hidden="true" size={16} /></Link>
+      <Action to="/">Return home</Action>
     </SitePage>
   );
 }

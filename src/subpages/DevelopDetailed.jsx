@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import Action from "../components/Action";
+import AsciiImage from "../components/AsciiImage";
 import SitePage, { PageIntro } from "../components/SitePage";
 import CollectionState from "../components/CollectionState";
 import usePortfolioCollection from "../hooks/usePortfolioCollection";
@@ -82,9 +83,9 @@ export default function DevelopDetailed() {
 
   return (
     <SitePage seo={seo}>
-      <Link to="/portfolio/develop" className="editorial-action editorial-back">
-        <ArrowLeft size={16} aria-hidden="true" /> Back to development projects
-      </Link>
+      <Action to="/portfolio/develop" direction="back" className="editorial-back">
+        Back to development projects
+      </Action>
       <PageIntro label="Case study" title={project?.title || (invalidProject ? "Project not found" : "Development project")}>
         {project?.shortText && <p>{project.shortText}</p>}
       </PageIntro>
@@ -94,7 +95,7 @@ export default function DevelopDetailed() {
           <article className="editorial-case-study">
             {project.image && (
               <div className="editorial-media editorial-case-cover">
-                <img src={project.image} alt="" decoding="async" />
+                <AsciiImage src={project.image} alt="" decoding="async" />
               </div>
             )}
             <div className="editorial-case-copy">
@@ -102,9 +103,9 @@ export default function DevelopDetailed() {
             </div>
             {project.linkText && (
               <div className="editorial-page-actions">
-                <a className="editorial-action" href={project.linkText} target="_blank" rel="noopener noreferrer">
-                  View project <ArrowUpRight size={17} aria-hidden="true" />
-                </a>
+                <Action href={project.linkText} direction="external" target="_blank" rel="noopener noreferrer">
+                  View project
+                </Action>
               </div>
             )}
           </article>

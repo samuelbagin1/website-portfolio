@@ -62,32 +62,6 @@
   margin-top: clamp(3rem, 7vw, 6rem);
 }
 
-.editorial-action {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .6rem;
-  min-height: 2.75rem;
-  max-width: 100%;
-  padding: .5rem 1rem;
-  border: 1px solid var(--control-border);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--foreground);
-  font-size: .875rem;
-  font-weight: 700;
-  text-align: center;
-  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
-}
-
-.editorial-action:hover {
-  border-color: var(--foreground);
-  background: var(--foreground);
-  color: var(--background);
-}
-
-.editorial-action svg { flex: 0 0 auto; }
-
 .editorial-skill-group {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
@@ -182,11 +156,11 @@
   border: 0;
 }
 
-.editorial-category img {
+.editorial-category .ascii-image {
   transition: transform 400ms cubic-bezier(.2, .7, .2, 1);
 }
 
-.editorial-category:hover img { transform: scale(1.035); }
+.editorial-category:hover .ascii-image { transform: scale(1.035); }
 
 .category-graphic {
   display: grid;
@@ -205,7 +179,7 @@
 
 .editorial-category-caption {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: .75rem;
   padding-block: 1.25rem;
@@ -214,21 +188,6 @@
 
 .editorial-category-caption p,
 .editorial-project-copy p { margin-top: .6rem; color: var(--muted-foreground); }
-
-.editorial-arrow {
-  display: grid;
-  flex: 0 0 2.75rem;
-  height: 2.75rem;
-  place-items: center;
-  border: 1px solid var(--control-border);
-  border-radius: 50%;
-  transition: background-color 180ms ease, color 180ms ease;
-}
-
-.editorial-category:hover .editorial-arrow {
-  background: var(--foreground);
-  color: var(--background);
-}
 
 .editorial-films {
   display: grid;
@@ -292,11 +251,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .editorial-main :is(.editorial-action, .editorial-arrow, .editorial-category img, .editorial-channel) {
+  .editorial-main :is(.editorial-category .ascii-image, .editorial-channel) {
     transition: none;
   }
 
-  .editorial-category:hover img { transform: none; }
+  .editorial-category:hover .ascii-image { transform: none; }
 }
 
 .editorial-gallery {

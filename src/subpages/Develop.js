@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import Seo, { createWebPageSchema, getAbsoluteUrl } from '../components/Seo';
+import Action from '../components/Action';
+import AsciiImage from '../components/AsciiImage';
 import SitePage, { PageIntro } from '../components/SitePage';
 import CollectionState from '../components/CollectionState';
 import usePortfolioCollection from '../hooks/usePortfolioCollection';
@@ -41,7 +41,7 @@ export default function Develop() {
                 <article className={index === 0 ? 'editorial-project editorial-project-feature' : 'editorial-project'} key={project._id || slug}>
                   {project.image && (
                     <div className="editorial-media editorial-media-dark">
-                      <img src={project.image} alt="" decoding="async" loading={index === 0 ? 'eager' : 'lazy'} />
+                      <AsciiImage src={project.image} alt="" decoding="async" loading={index === 0 ? 'eager' : 'lazy'} />
                     </div>
                   )}
                   <div className="editorial-project-copy">
@@ -49,13 +49,12 @@ export default function Develop() {
                       <h2>{project.title}</h2>
                       {project.shortText && <p>{project.shortText}</p>}
                     </div>
-                    <Link
-                      className="editorial-action"
+                    <Action
                       to={`${path}/${slug}`}
                       aria-label={`Read case study: ${project.title}`}
                     >
-                      Read case study <ArrowUpRight aria-hidden="true" size={16} />
-                    </Link>
+                      Read case study
+                    </Action>
                   </div>
                 </article>
               );
@@ -65,7 +64,7 @@ export default function Develop() {
       </CollectionState>
 
       <div className="editorial-page-actions">
-        <Link className="editorial-action" to="/portfolio"><ArrowLeft aria-hidden="true" size={16} /> Back to portfolio</Link>
+        <Action to="/portfolio" direction="back">Back to portfolio</Action>
       </div>
     </SitePage>
   );

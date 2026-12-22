@@ -1,6 +1,5 @@
-import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
 import Seo, { createWebPageSchema } from './components/Seo';
+import Action from './components/Action';
 import SitePage, { PageIntro } from './components/SitePage';
 
 const description = 'AI engineering, data engineering, web development, and creative production skills used by Samuel Bagin.';
@@ -59,7 +58,7 @@ export default function Skills() {
       </div>
 
       <div className="editorial-page-actions">
-        <Link className="editorial-action" to="/portfolio">Explore my work <ArrowUpRight aria-hidden="true" size={16} /></Link>
+        <Action to="/portfolio">Explore my work</Action>
       </div>
     </SitePage>
   );

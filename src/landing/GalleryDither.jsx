@@ -7,6 +7,12 @@ function ease(start, end, value) {
   return progress * progress * (3 - 2 * progress);
 }
 
+function drawDot(context, x, y, size) {
+  context.beginPath();
+  context.arc(x + size / 2, y + size / 2, size * 0.56, 0, Math.PI * 2);
+  context.fill();
+}
+
 function paintField(context, width, height, start, time, settle) {
   const step = width < 560 ? 5 : 7;
   const scaleX = 1 / width;
@@ -30,7 +36,7 @@ function paintField(context, width, height, start, time, settle) {
       const size = 1 + (density - threshold) * 3.3;
       const edge = 1 - ease(0.29, 0.5, Math.abs(u - 0.5));
       context.globalAlpha = (0.17 + density * 0.48) * reveal * vertical * edge;
-      context.fillRect(x + cross * 2.1, y + band * 1.6, size, size);
+      drawDot(context, x + cross * 2.1, y + band * 1.6, size);
     }
   }
   context.globalAlpha = 1;
@@ -52,7 +58,7 @@ function paintSand(context, width, length, time, strength) {
     context.globalAlpha = strength * (0.18 + seed * 0.18) * ease(0.012, 0.13, fall) *
       (1 - ease(0.59, 1, fall));
     const size = 0.7 + family * 1.25;
-    context.fillRect(x, y, size, size);
+    drawDot(context, x, y, size);
   }
   context.globalAlpha = 1;
 }

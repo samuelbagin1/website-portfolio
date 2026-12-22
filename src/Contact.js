@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowUpRight, Copy, Mail } from 'lucide-react';
 import { FaDiscord, FaInstagram, FaLinkedin } from 'react-icons/fa';
 import Seo, { createWebPageSchema } from './components/Seo';
+import Action from './components/Action';
 import SitePage, { PageIntro } from './components/SitePage';
 
 const EMAIL_LINK = 'mailto:samuel.bagin1@gmail.com?subject=Hello%20Samuel&body=Hi%20Samuel,%0D%0A%0D%0AI%20would%20like%20to%20get%20in%20touch%20with%20you.%0D%0A%0D%0ABest%20regards';
@@ -47,11 +48,10 @@ export default function Contact() {
       <section className="editorial-contact" aria-label="Contact options">
         <div className="editorial-email">
           <h2>Start with an email</h2>
-          <a className="editorial-action" href={EMAIL_LINK}>
+          <Action href={EMAIL_LINK} direction="external">
             <Mail aria-hidden="true" size={16} />
             samuel.bagin1@gmail.com
-            <ArrowUpRight aria-hidden="true" size={16} />
-          </a>
+          </Action>
         </div>
 
         <div className="editorial-channels">

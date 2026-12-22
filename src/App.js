@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Seo, { getAbsoluteUrl } from './components/Seo';
 import BeholdWidget from './components/BeholdWidget';
-import { LandingHero } from './landing/ParticleHands';
+import Action from './components/Action';
+import AsciiImage from './components/AsciiImage';
+import LandingHero from './landing/LandingHero';
 import HomeFooter from './landing/HomeFooter';
 import HomeReel from './landing/HomeReel';
 import GalleryDither from './landing/GalleryDither';
@@ -65,7 +66,7 @@ const homeSchema = {
 
 export default function App() {
   const homeRef = useRef(null);
-  const particleOverlay = useRef(null);
+  const particleCanvas = useRef(null);
   const wrapperRef = useRef(null);
   const contentRef = useRef(null);
   const [docked, setDocked] = useState(() => window.scrollY > 24);
@@ -111,7 +112,7 @@ export default function App() {
       });
 
       const sunset = content.querySelector('.home-sunset');
-      gsap.fromTo(sunset.querySelector('img'), { yPercent: -8 }, {
+      gsap.fromTo(sunset.querySelector('.home-sunset-media'), { yPercent: -8 }, {
         yPercent: 8,
         ease: 'none',
         scrollTrigger: {
@@ -176,44 +177,49 @@ export default function App() {
         </nav>
       </header>
 
-      <canvas className="home-particle-overlay" ref={particleOverlay} aria-hidden="true" />
+      <div className="home-backdrop" aria-hidden="true" />
+      <canvas className="home-particles" ref={particleCanvas} aria-hidden="true" />
       <div className="home-scroll-wrapper" ref={wrapperRef}>
         <div ref={contentRef}>
           <main>
-            <LandingHero overlay={particleOverlay} />
+            <LandingHero canvas={particleCanvas} />
             <div className="home-editorial">
               <section className="home-bio" aria-labelledby="home-bio-title" data-home-reveal>
-                <img src={homeSchema['@graph'][1].image} alt="Samuel Bagin" data-particle-focus="portrait" loading="lazy" decoding="async" />
-                <div>
+                <div className="home-portrait" data-particle-stage="ring">
+                  <AsciiImage scrub src={homeSchema['@graph'][1].image} alt="Samuel Bagin" loading="lazy" decoding="async" />
+                </div>
+                <div data-particle-quiet>
                   <h2 id="home-bio-title" data-home-type>Hi, I’m Sam.</h2>
                   <p>I build AI systems and web applications, shoot photographs and make films. I’m currently studying at Slovak Technical University.</p>
                 </div>
               </section>
 
               <section id="selected-work" className="home-work" aria-labelledby="home-work-title" tabIndex={-1}>
-                <h2 id="home-work-title" data-home-type>Selected work</h2>
-                <Link className="project-feature" to="/portfolio/develop/ai-based-knowledge-graph-construction-6a53ab28" data-particle-focus data-particle-outline data-home-reveal>
+                <h2 id="home-work-title" data-particle-quiet data-home-type>Selected work</h2>
+                <Link className="project-feature" to="/portfolio/develop/ai-based-knowledge-graph-construction-6a53ab28" data-particle-stage="graph" data-home-reveal>
                   <div className="project-feature-art">
-                    <img src="https://res.cloudinary.com/dqktedlja/image/upload/v1783868199/develop/073a925e6dee48ec8f1ed3600_gspkq8.webp" alt="AI knowledge graph visualization" loading="lazy" decoding="async" />
+                    <AsciiImage scrub src="https://res.cloudinary.com/dqktedlja/image/upload/v1783868199/develop/073a925e6dee48ec8f1ed3600_gspkq8.webp" alt="AI knowledge graph visualization" loading="lazy" decoding="async" />
                   </div>
-                  <div className="project-feature-details">
+                  <div className="project-feature-details" data-particle-quiet>
                     <h3>AI-Based Knowledge Graph Construction</h3>
                     <div className="project-feature-description">
                       <p>An AI pipeline that turns Slovak legal and financial PDFs into explainable Neo4j knowledge graphs for GraphRAG-style querying.</p>
                       <p className="project-outcome">The graph links extracted obligations back to the paragraphs they came from.</p>
                     </div>
-                    <span className="project-feature-action">Read case study <ArrowUpRight size={16} aria-hidden="true" /></span>
+                    <Action className="project-feature-action">Read case study</Action>
                   </div>
                 </Link>
                 <HomeReel />
               </section>
 
               <section className="home-photo" aria-labelledby="home-photo-title">
-                <h2 id="home-photo-title" data-home-type>Photography</h2>
-                <Link to="/portfolio/photo" className="home-sunset" data-particle-focus="landscape" aria-label="Explore the photography portfolio">
-                  <img src="https://res.cloudinary.com/dqktedlja/image/upload/v1751052585/test/f15eef31795b4e26bfb626803_tadpfx.webp" loading="lazy" decoding="async" alt="" />
+                <h2 id="home-photo-title" data-particle-quiet data-home-type>Photography</h2>
+                <Link to="/portfolio/photo" className="home-sunset" data-particle-stage="sun" aria-label="Explore the photography portfolio">
+                  <div className="home-sunset-media">
+                    <AsciiImage scrub src="https://res.cloudinary.com/dqktedlja/image/upload/v1751052585/test/f15eef31795b4e26bfb626803_tadpfx.webp" loading="lazy" decoding="async" />
+                  </div>
                 </Link>
-                <div className="home-photo-feed" data-particle-focus="gallery">
+                <div className="home-photo-feed">
                   <GalleryDither />
                   <div className="home-gallery-photos">
                     <BeholdWidget id={desktopFeed ? '7eJB3FwDt4Ahpq9N9X1v' : 'U8gObnFVUObaIvrZ9kdA'} />

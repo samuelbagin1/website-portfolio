@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { FaGithub, FaInstagram, FaLinkedin } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
-import { ArrowUp, ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUp, Mail } from 'lucide-react';
 import signature from '../assets/sign samuelbagin-white.png';
 import EaglePanorama from './EaglePanorama';
 import './footer.css';
@@ -43,7 +43,7 @@ export default function HomeFooter() {
           <nav aria-labelledby="home-footer-connect" data-home-reveal>
             <h2 id="home-footer-connect">Connect</h2>
             <ul>
-              <li><Link to="/contact"><ArrowUpRight aria-hidden="true" />Contact me</Link></li>
+              <li><Link to="/contact"><ArrowRight aria-hidden="true" />Contact me</Link></li>
               <li><a href="mailto:samuel.bagin1@gmail.com"><Mail aria-hidden="true" />Email</a></li>
               {socials.map(({ label, href, Icon }) => (
                 <li key={href}><a href={href}><Icon aria-hidden="true" />{label}</a></li>

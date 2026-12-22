@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ActionArrow } from '../components/Action';
 
 const clips = [
   ['Videography', '/portfolio/video', 'https://res.cloudinary.com/dqktedlja/video/upload/v1751067722/jdhgdjkg_stdrr0.mp4'],
@@ -28,7 +28,7 @@ export default function HomeReel() {
   }, []);
 
   return (
-    <div className="home-films" data-particle-focus data-particle-outline data-home-reveal ref={reel}>
+    <div className="home-films" data-particle-stage="iris" data-home-reveal ref={reel}>
       {clips.map(([name, path, src]) => (
         <Link to={path} key={path} aria-label={name}>
           <video
@@ -40,7 +40,7 @@ export default function HomeReel() {
             poster={src.replace('/video/upload/', '/video/upload/so_1/').replace('.mp4', '.jpg')}
             src={src}
           />
-          <ArrowUpRight className="home-film-arrow" size={18} aria-hidden="true" />
+          <ActionArrow className="home-film-arrow" />
         </Link>
       ))}
     </div>

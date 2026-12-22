@@ -1,6 +1,5 @@
-import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
 import Seo, { createWebPageSchema } from '../components/Seo';
+import Action from '../components/Action';
 import SitePage, { PageIntro } from '../components/SitePage';
 import CollectionState from '../components/CollectionState';
 import usePortfolioCollection from '../hooks/usePortfolioCollection';
@@ -40,7 +39,7 @@ export default function Video() {
       </CollectionState>
 
       <div className="editorial-page-actions">
-        <Link className="editorial-action" to="/portfolio"><ArrowLeft aria-hidden="true" size={16} /> Back to portfolio</Link>
+        <Action to="/portfolio" direction="back">Back to portfolio</Action>
       </div>
     </SitePage>
   );

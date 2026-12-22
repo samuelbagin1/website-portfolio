@@ -102,14 +102,51 @@
   color: var(--ink);
 }
 
-.home-particle-overlay {
+.home-backdrop {
   position: fixed;
-  z-index: 4;
+  z-index: 0;
+  inset: 0;
+  display: none;
+  background: var(--paper);
+  pointer-events: none;
+}
+
+.home-backdrop::before,
+.home-backdrop::after {
+  position: absolute;
+  content: '';
+}
+
+.home-backdrop::before {
+  inset: 0;
+  background: var(--ink);
+  opacity: var(--hero-darkness, 1);
+}
+
+.home-backdrop::after {
+  inset: var(--edge);
+  transform: scale(var(--hero-panel-scale, 1));
+  border-radius: clamp(22px, 3vw, 52px);
+  background: radial-gradient(ellipse at 50% 52%, #212121 0%, #171717 58%, #141414 100%);
+  opacity: var(--hero-panel-opacity, 1);
+}
+
+/* With particles running, the page is transparent and the backdrop supplies its colour. */
+.particle-world .home-backdrop { display: block; }
+.particle-world main { background: transparent; }
+.particle-world .home-scroll-wrapper { z-index: 2; }
+
+.home-particles {
+  position: fixed;
+  z-index: 1;
   inset: 0;
   width: 100%;
   height: 100%;
+  visibility: hidden;
   pointer-events: none;
 }
+
+.particle-world .home-particles { visibility: visible; }
 
 .samuel-home [data-home-reveal]:focus-within,
 .samuel-home [data-home-reveal]:focus-visible {
@@ -118,7 +155,7 @@
 
 .home-editorial {
   display: flow-root;
-  padding-block: var(--editorial-space);
+  padding-block: clamp(32px, 5vw, 80px) var(--editorial-space);
   color: var(--ink);
 }
 
@@ -146,13 +183,20 @@
   width: fit-content;
 }
 
-.home-bio img {
+.home-portrait {
   flex: none;
   width: clamp(88px, 16vw, 188px);
   aspect-ratio: 1;
   border-radius: 50%;
-  object-fit: cover;
+  overflow: hidden;
   background: #dedbd2;
+}
+
+.home-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .home-bio p {
@@ -216,25 +260,8 @@
 }
 
 .project-feature-action {
-  display: inline-flex;
   grid-column: 1 / -1;
   justify-self: center;
-  align-items: center;
-  min-height: 44px;
-  padding-inline: 17px;
-  gap: 8px;
-  border: 1px solid #746c5f;
-  border-radius: 999px;
-  background: transparent;
-  font-size: .875rem;
-  font-weight: 700;
-  transition: background-color 180ms ease-in-out, border-color 180ms ease-in-out;
-}
-
-.project-feature:hover .project-feature-action,
-.project-feature:focus-visible .project-feature-action {
-  border-color: var(--ink);
-  background: rgb(15 15 15 / 5%);
 }
 
 .home-films {
@@ -259,18 +286,13 @@
 .home-films a { position: relative; }
 .samuel-home .home-films a:focus-visible { outline-offset: -4px; z-index: 1; }
 
-.home-film-arrow {
+.home-films .home-film-arrow {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
-  box-sizing: content-box;
-  padding: 8px;
-  border-radius: 50%;
-  background: rgb(15 15 15 / 78%);
-  color: var(--paper);
+  right: 14px;
+  bottom: 14px;
+  width: 44px;
+  height: 44px;
 }
-
-.home-films a:hover .home-film-arrow { background: var(--ink); }
 
 .home-photo {
   --gallery-gap: clamp(48px, 8vw, 116px);
@@ -308,12 +330,17 @@
 
 .home-sunset:focus-visible { outline-offset: -5px; }
 
-.home-sunset img {
+.home-sunset-media {
   position: absolute;
   inset: -11% 0 auto;
   width: 100%;
   height: 122%;
-  max-width: none;
+}
+
+.home-sunset img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
@@ -331,6 +358,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-nav, .project-feature-action { transition: none; }
-  .home-particle-overlay { visibility: hidden; }
+  .home-nav { transition: none; }
 }

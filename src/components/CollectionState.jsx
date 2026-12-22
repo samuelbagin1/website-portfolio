@@ -1,3 +1,5 @@
+import Action from './Action';
+
 export default function CollectionState({ loading, error, retry, name, children }) {
   if (loading) {
     return (
@@ -15,7 +17,7 @@ export default function CollectionState({ loading, error, retry, name, children 
           <h2>Couldn’t load {name}</h2>
           <p>{error}</p>
         </div>
-        <button className="editorial-action" onClick={retry} type="button">Try again</button>
+        <Action onClick={retry} direction={null}>Try again</Action>
       </div>
     );
   }
