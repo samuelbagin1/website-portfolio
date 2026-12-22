@@ -1,0 +1,24 @@
+/* Waits before it appears, so quick loads never flash a loader. */
+.loader {
+  display: block;
+  width: 9rem;
+  height: 9rem;
+  animation: loader-in 300ms ease-out 200ms backwards;
+}
+
+@keyframes loader-in {
+  from { opacity: 0; }
+}
+
+.media-loader {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.media-loader .loader { width: min(9rem, 40%); height: auto; aspect-ratio: 1; }
+
+.media-content { transition: opacity 240ms ease-out; }
+.media-content-pending { opacity: 0; }

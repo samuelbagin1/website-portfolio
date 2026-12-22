@@ -4,6 +4,7 @@ import Seo, { createWebPageSchema } from './Seo';
 import Action from './Action';
 import SitePage, { PageIntro } from './SitePage';
 import CollectionState from './CollectionState';
+import LoadingMedia from './LoadingMedia';
 import usePortfolioCollection from '../hooks/usePortfolioCollection';
 
 export default function PortfolioGallery({ collection, imageField, title, description, itemLabel, showCaptions = true }) {
@@ -47,7 +48,7 @@ export default function PortfolioGallery({ collection, imageField, title, descri
                     aria-label={`Enlarge ${image.label}`}
                     onClick={() => preview(image)}
                   >
-                    <img src={image.src} alt="" decoding="async" loading={index === 0 ? 'eager' : 'lazy'} />
+                    <LoadingMedia src={image.src} alt="" decoding="async" loading={index === 0 ? 'eager' : 'lazy'} />
                     <span className="editorial-gallery-expand" aria-hidden="true"><Maximize2 size={17} /></span>
                   </button>
                   {showCaptions && image.caption && <figcaption>{image.caption}</figcaption>}

@@ -3,6 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import Action from "../components/Action";
 import SitePage, { PageIntro } from "../components/SitePage";
 import CollectionState from "../components/CollectionState";
+import LoadingMedia from "../components/LoadingMedia";
 import usePortfolioCollection from "../hooks/usePortfolioCollection";
 import MarkdownRenderer from "../components/MarkdownRenderer";
 import Seo, { createWebPageSchema, getAbsoluteUrl } from "../components/Seo";
@@ -94,7 +95,7 @@ export default function DevelopDetailed() {
           <article className="editorial-case-study">
             {project.image && (
               <div className="editorial-media editorial-case-cover">
-                <img src={project.image} alt="" decoding="async" />
+                <LoadingMedia src={project.image} alt="" decoding="async" />
               </div>
             )}
             <div className="editorial-case-copy">

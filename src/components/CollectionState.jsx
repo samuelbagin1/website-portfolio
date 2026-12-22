@@ -1,11 +1,12 @@
 import Action from './Action';
+import Loader from './Loader';
 
 export default function CollectionState({ loading, error, retry, name, children }) {
   if (loading) {
     return (
-      <div className="editorial-status" role="status">
+      <div className="editorial-placeholder" role="status">
+        <Loader />
         <p>Loading {name}…</p>
-        <div className="editorial-placeholder" aria-hidden="true" />
       </div>
     );
   }

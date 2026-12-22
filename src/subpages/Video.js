@@ -2,6 +2,7 @@ import Seo, { createWebPageSchema } from '../components/Seo';
 import Action from '../components/Action';
 import SitePage, { PageIntro } from '../components/SitePage';
 import CollectionState from '../components/CollectionState';
+import LoadingMedia from '../components/LoadingMedia';
 import usePortfolioCollection from '../hooks/usePortfolioCollection';
 
 const path = '/portfolio/video';
@@ -25,7 +26,8 @@ export default function Video() {
               const title = text?.trim() || `Video project ${index + 1}`;
               return (
                 <li key={_id || linkText} className="editorial-media editorial-media-dark">
-                  <iframe
+                  <LoadingMedia
+                    as="iframe"
                     src={linkText}
                     title={title}
                     loading="lazy"
