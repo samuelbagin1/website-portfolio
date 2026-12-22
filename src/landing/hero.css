@@ -109,13 +109,13 @@
   transition: opacity 180ms ease;
 }
 
-.hero-cue:active { opacity: .6; }
-
 .hero-cue svg { animation: hero-cue-drop 2.6s cubic-bezier(.65, 0, .2, 1) infinite; }
 
 @media (hover: hover) and (pointer: fine) {
   .hero-cue:hover { opacity: .7; }
 }
+
+.hero-cue:active { opacity: .5; }
 
 @keyframes hero-cue-drop {
   0%, 45% { opacity: 1; transform: none; }

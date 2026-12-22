@@ -86,11 +86,14 @@
 
 .action-arrow-card { width: 44px; height: 44px; }
 
+/* On a card, the arrow takes the press. */
+:is(.action-arrow-card, .home-film-arrow) { transition: transform 160ms var(--ease-out), background-color 180ms ease; }
+a:active :is(.action-arrow-card, .home-film-arrow) { transform: scale(.94); }
+
 /* Quieter than the filled circle, for cards where the arrow sits on the page. */
 .action-arrow-secondary {
   background: color-mix(in srgb, var(--action-fill) 8%, transparent);
   color: var(--action-fill);
-  transition: background-color 180ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -117,7 +120,7 @@
 @media (prefers-reduced-motion: reduce) {
   .action { transition: background-color 180ms ease; }
   .action-arrow svg { transition: none; }
-  .action:active { transform: none; }
+  .action:active, a:active .action, a:active :is(.action-arrow-card, .home-film-arrow) { transform: none; }
 }
 
 @media (max-width: 640px) {

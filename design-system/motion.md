@@ -40,6 +40,7 @@ function showDockedState(docked, reducedMotion) {
 | Preview reel | The graph settles into rows of ridgelines: mountains on both sides, a valley behind the videos. |
 | Photography | The mountains become an orange sun and sea that meet the sunset photograph at its top edge, then fade out. |
 | Loading | A small orb of dots opens into a ring and gathers again wherever data, images or videos are on their way. It waits 200 ms before it appears, draws only on screen and holds still when motion is reduced. |
+| Photo preview | Fades in over 220 ms while the photograph grows from 97%, and leaves in 140 ms. |
 | Photographs | Images stay still and unfiltered. Category covers scale up slightly on hover. |
 | Eagle footer | Load the Three.js depth mesh when it enters view. The whole wings flex while the landscape remains nearly still. Use the original panorama when motion is reduced or WebGL is unavailable. |
 

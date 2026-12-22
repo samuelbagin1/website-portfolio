@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowUpRight, Copy, Mail } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { FaDiscord, FaInstagram, FaLinkedin } from 'react-icons/fa';
 import Seo, { createWebPageSchema } from './components/Seo';
 import Action from './components/Action';
@@ -29,11 +29,19 @@ function ChannelLabel({ title, value, Icon }) {
 
 export default function Contact() {
   const [copyStatus, setCopyStatus] = useState('');
+  const [copied, setCopied] = useState(0);
+
+  useEffect(() => {
+    if (!copied) return undefined;
+    const timeout = window.setTimeout(() => setCopied(0), 2000);
+    return () => window.clearTimeout(timeout);
+  }, [copied]);
 
   async function copyDiscord() {
     try {
       await navigator.clipboard.writeText(DISCORD_USERNAME);
       setCopyStatus('Discord username copied.');
+      setCopied(count => count + 1);
     } catch {
       setCopyStatus(`Copy unavailable. Discord username: ${DISCORD_USERNAME}.`);
     }
@@ -63,7 +71,10 @@ export default function Contact() {
           ))}
           <button type="button" className="editorial-channel" onClick={copyDiscord} aria-label={`Copy Discord username ${DISCORD_USERNAME}`}>
             <ChannelLabel title="Discord" value={DISCORD_USERNAME} Icon={FaDiscord} />
-            <Copy aria-hidden="true" size={17} />
+            <span className="editorial-copy-icon" data-copied={copied ? '' : undefined} aria-hidden="true">
+              <Copy size={17} />
+              <Check size={17} />
+            </span>
           </button>
           <p className="editorial-copy-status" role="status">{copyStatus}</p>
         </div>

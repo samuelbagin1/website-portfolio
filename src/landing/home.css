@@ -144,12 +144,14 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .home-nav nav a:hover { text-decoration: underline; }
+  .home-nav nav a:not(.home-pill):hover { text-decoration: underline; text-underline-offset: .25em; }
+  .home-nav .home-pill:hover { background: #fff; }
 }
 
-.home-nav nav a { transition: opacity 120ms var(--ease-out); }
+.home-nav nav a { transition: opacity 120ms var(--ease-out), background-color 180ms ease, transform 160ms var(--ease-out); }
 .home-nav a { -webkit-touch-callout: none; }
-.home-nav a:active { opacity: .6; }
+.home-nav a:not(.home-pill):active { opacity: .6; }
+.home-nav .home-pill:active { transform: scale(.97); }
 
 .home-nav .home-pill {
   min-height: 34px;
@@ -387,6 +389,8 @@
   background: #211f1e;
 }
 
+.home-sunset { transition: opacity 160ms var(--ease-out); }
+.home-sunset:active { opacity: .92; }
 .home-sunset:focus-visible { outline-offset: -5px; }
 
 .home-sunset-media {
@@ -446,4 +450,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home-nav::before, .home-nav > * { transition: none; }
+  .home-nav .home-pill:active { transform: none; }
 }

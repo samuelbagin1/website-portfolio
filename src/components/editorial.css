@@ -130,6 +130,15 @@
   overflow-wrap: anywhere;
 }
 
+/* Both icons share one place, so the row never moves. */
+.editorial-copy-icon { display: grid; }
+.editorial-copy-icon svg {
+  grid-area: 1 / 1;
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+.editorial-copy-icon:not([data-copied]) svg:last-child,
+.editorial-copy-icon[data-copied] svg:first-child { opacity: 0; transform: scale(.9); }
+
 .editorial-copy-status { margin-top: .75rem; min-height: 1.5em; }
 
 .editorial-category-grid,
@@ -270,6 +279,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .editorial-main :is(.editorial-category, .editorial-gallery-media) { transition: none; }
+  .editorial-main .editorial-lightbox img { transform: none; transition: none; }
+  .editorial-copy-icon svg { transform: none; }
   .editorial-main .editorial-category img { transition: opacity 240ms var(--ease-out); }
 
   :is(.editorial-category, .editorial-gallery-media):active { transform: none; }
@@ -329,12 +340,38 @@
   overscroll-behavior: contain;
 }
 
+/* Opens in 220 ms and leaves in 140, from wherever it is when it is interrupted. */
+.editorial-lightbox,
+.editorial-lightbox::backdrop {
+  opacity: 0;
+  transition: opacity 140ms var(--ease-out), display 140ms allow-discrete, overlay 140ms allow-discrete;
+}
+
+.editorial-lightbox::backdrop { background: rgb(15 15 15 / 94%); }
+
 .editorial-lightbox[open] {
   display: grid;
   place-items: center;
 }
 
-.editorial-lightbox::backdrop { background: rgb(15 15 15 / 94%); }
+.editorial-lightbox[open],
+.editorial-lightbox[open]::backdrop {
+  opacity: 1;
+  transition-duration: 220ms;
+}
+
+.editorial-lightbox:not([open]) { pointer-events: none; }
+.editorial-lightbox img { transform: scale(.97); transition: transform 220ms var(--ease-out); }
+.editorial-lightbox[open] img { transform: none; }
+
+@starting-style {
+  .editorial-lightbox[open],
+  .editorial-lightbox[open]::backdrop { opacity: 0; }
+  .editorial-lightbox[open] img { transform: scale(.97); }
+}
+
+.editorial-lightbox-close { transition: transform 160ms var(--ease-out); }
+.editorial-lightbox-close:active { transform: scale(.95); }
 
 .editorial-lightbox-close {
   top: max(1rem, env(safe-area-inset-top, 0px));

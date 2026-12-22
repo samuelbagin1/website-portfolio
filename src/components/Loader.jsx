@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import './loader.css';
 
 const count = 420;
-const cycle = 5.2;
+const cycle = 4;
 const tau = Math.PI * 2;
 const golden = Math.PI * (3 - Math.sqrt(5));
 
@@ -30,7 +30,7 @@ function draw(context, size, time) {
   const phase = time % cycle / cycle;
   // Rest as an orb, open into the ring, rest, and gather again.
   const open = phase < 0.5 ? (phase - 0.14) / 0.32 : 1 - (phase - 0.64) / 0.32;
-  const turn = time * 0.9;
+  const turn = time * 1.2;
   const tilt = 0.42;
   context.clearRect(0, 0, size, size);
   for (const { grain, orb, ring } of dots) {

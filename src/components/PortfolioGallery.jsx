@@ -63,7 +63,6 @@ export default function PortfolioGallery({ collection, imageField, title, descri
         ref={dialog}
         className="editorial-lightbox"
         aria-label={selected?.label || `${title} image preview`}
-        onClose={() => setSelected(null)}
         onClick={event => {
           if (event.target === event.currentTarget) dialog.current.close();
         }}
@@ -72,7 +71,7 @@ export default function PortfolioGallery({ collection, imageField, title, descri
           <X size={20} aria-hidden="true" />
         </button>
         {selected && (
-          <img src={selected.src} alt={selected.label} />
+          <img key={selected.id} src={selected.src} alt={selected.label} />
         )}
       </dialog>
 
