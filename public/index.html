@@ -30,8 +30,9 @@
       @font-face { font-family: "Satoshi"; src: url("%PUBLIC_URL%/fonts/satoshi-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
       @font-face { font-family: "Satoshi"; src: url("%PUBLIC_URL%/fonts/satoshi-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
       @font-face { font-family: "Home Instrument Serif"; src: url("%PUBLIC_URL%/fonts/instrument-serif.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-      #boot-loader { position: fixed; inset: 0; width: 9rem; height: 9rem; margin: auto; animation: boot-in 300ms ease-out 200ms backwards; }
-      @keyframes boot-in { from { opacity: 0; } }
+      #boot { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; transition: opacity 550ms cubic-bezier(.65, 0, .35, 1) 250ms; }
+      #boot canvas { width: 15rem; height: 15rem; }
+      #boot.leaving { opacity: 0; pointer-events: none; }
     </style>
     <title>Samuel Bagin | AI &amp; Data Engineer, Web Developer</title>
   </head>
@@ -40,35 +41,77 @@
       Samuel Bagin is a Slovakia-based AI and data engineer and web developer.
       View the public portfolio at /portfolio or contact Samuel at /contact.
     </noscript>
-    <div id="root">
-      <canvas id="boot-loader" width="288" height="288" aria-hidden="true"></canvas>
-    </div>
     <script>
-      // The orb from src/components/Loader.jsx, for the moment before the app arrives.
-      // React replaces it with the page, which also ends the loop.
+      // The opening loader: src/components/Loader.jsx in plain JavaScript, on screen before the
+      // app arrives. It sits outside #root, so React can draw the page underneath before it leaves.
       (function () {
-        var canvas = document.getElementById('boot-loader');
-        var context = canvas.getContext('2d');
+        var home = location.pathname === '/';
         var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!context) return;
+        var first = true;
+        try { first = !sessionStorage.getItem('booted'); sessionStorage.setItem('booted', '1'); } catch (error) {}
+        // Long enough to see it once per visit. Later loads only last as long as they need.
+        var shortest = first && !still ? 1700 : 0;
+        var overlay = document.createElement('div');
+        overlay.id = 'boot';
+        overlay.style.background = home ? '#0f0f0f' : '#f3f1ec';
+        overlay.innerHTML = '<canvas width="480" height="480" role="img" aria-label="Loading"></canvas>';
+        document.body.appendChild(overlay);
+        var context = overlay.firstChild.getContext('2d');
+        var start = 0;
+        var leaving = 0;
+
+        function ease(value) {
+          var x = Math.min(1, Math.max(0, value));
+          return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(2 - 2 * x, 3) / 2;
+        }
+
         function draw(now) {
-          if (!canvas.isConnected) return;
-          context.clearRect(0, 0, 288, 288);
-          context.fillStyle = '#f3f1ec';
+          if (!overlay.isConnected) return;
+          start = start || now;
+          var time = still ? 0 : (now - start) / 1000;
+          var gather = still ? 1 : ease(time / 0.8);
+          var leave = leaving && !still ? ease((now - leaving) / 600) : 0;
+          var phase = time % 4 / 4;
+          var open = phase < 0.5 ? (phase - 0.16) / 0.32 : 1 - (phase - 0.64) / 0.32;
+          var spread = 1 + (1 - gather) * 0.9 + leave * 0.8;
+          context.clearRect(0, 0, 480, 480);
+          context.fillStyle = home ? '#f3f1ec' : '#0f0f0f';
           for (var i = 0; i < 420; i++) {
-            var y = 1 - (i + 0.5) / 210;
-            var angle = i * 2.399963 + (still ? 0 : now * 0.0009);
-            var around = Math.sqrt(1 - y * y);
-            var near = Math.sin(angle) * around;
-            context.globalAlpha = 0.16 + 0.37 * (near + 1);
+            var grain = i * 0.618034 % 1;
+            var level = 1 - (i + 0.5) / 210;
+            var around = Math.sqrt(1 - level * level) * 0.78;
+            var radius = 0.86 + (i * 0.754878 % 1) * 0.16;
+            var blend = ease((open - grain * 0.4) / 0.6);
+            var mix = function (a, b) { return a + (b - a) * blend; };
+            var swell = spread * (1 + blend * (1 - blend) * 0.7);
+            var x = mix(Math.cos(i * 2.399963) * around, Math.cos(grain * 6.2832) * radius) * swell;
+            var y = mix(level * 0.78, (i * 0.56984 % 1 - 0.5) * 0.07) * swell;
+            var z = mix(Math.sin(i * 2.399963) * around, Math.sin(grain * 6.2832) * radius) * swell;
+            var turn = time * 1.2;
+            var side = x * Math.cos(turn) + z * Math.sin(turn);
+            var front = z * Math.cos(turn) - x * Math.sin(turn);
+            var depth = front * 0.913 - y * 0.408;
+            var scale = 104 / (1 - depth * 0.18);
+            context.globalAlpha = (0.16 + 0.74 * ease((depth + 1) / 2)) * gather * (1 - leave);
             context.beginPath();
-            context.arc(144 + Math.cos(angle) * around * 90, 144 + y * 82 + near * 37, 1.2 + (i * 0.618034 % 1), 0, 6.2832);
+            context.arc(240 + side * scale, 240 + (y * 0.913 + front * 0.408) * scale, (1.1 + grain) * (1 + depth * 0.3), 0, 6.2832);
             context.fill();
           }
           if (!still) requestAnimationFrame(draw);
         }
-        requestAnimationFrame(draw);
+        if (context) requestAnimationFrame(draw);
+
+        window.finishBoot = function () {
+          window.finishBoot = null;
+          var shown = start ? performance.now() - start : 0;
+          setTimeout(function () {
+            leaving = performance.now();
+            overlay.className = 'leaving';
+            setTimeout(function () { overlay.remove(); }, 850);
+          }, Math.max(0, shortest - shown));
+        };
       })();
     </script>
+    <div id="root"></div>
   </body>
 </html>

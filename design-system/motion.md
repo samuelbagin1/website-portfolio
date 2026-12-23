@@ -39,6 +39,7 @@ function showDockedState(docked, reducedMotion) {
 | Featured project | The ring opens into a 3D knowledge graph on both sides of the card. |
 | Preview reel | The graph settles into rows of ridgelines: mountains on both sides, a valley behind the videos. |
 | Photography | The mountains become an orange sun and sea that meet the sunset photograph at its top edge, then fade out. |
+| First load | Dots gather into the orb, open into the ring and drift apart as the finished page fades in, all with ease-in-out. It lasts at least 1.7 s once per visit; later loads leave as soon as the page is ready. |
 | Loading | A small orb of dots opens into a ring and gathers again wherever data, images or videos are on their way. It waits 200 ms before it appears, draws only on screen and holds still when motion is reduced. |
 | Photo preview | Fades in over 220 ms while the photograph grows from 97%, and leaves in 140 ms. |
 | Photographs | Images stay still and unfiltered. Category covers scale up slightly on hover. |

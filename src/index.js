@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
+import { finishBoot } from './lib/boot';
 import App from './App';
 import Contact from './Contact';
 import Portfolio from './Portfolio';
@@ -96,7 +97,17 @@ if ('storage' in navigator && 'estimate' in navigator.storage) {
 // Set SameSite cookie attribute
 document.cookie = `session=YOUR_SESSION_ID; Secure; SameSite=None; Path=/`;
 
+function Root() {
+  // The homepage says so itself, once its particles are running. If they are slow, fail to
+  // load or the visitor leaves first, the loader still goes.
+  useEffect(() => {
+    if (window.location.pathname !== '/') finishBoot();
+    else window.setTimeout(finishBoot, 4000);
+  }, []);
+  return <RouterProvider router={router} />;
+}
+
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-    <RouterProvider router={router} />
+    <Root />
 );

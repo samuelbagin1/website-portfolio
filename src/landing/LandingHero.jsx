@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown } from 'lucide-react';
+import { finishBoot } from '../lib/boot';
 import painting from './assets/creation.jpg';
 import './hero.css';
 
@@ -75,6 +76,7 @@ export default function LandingHero({ canvas }) {
         pin.kill();
         gsap.set(cue, { clearProps: 'opacity,visibility' });
         ScrollTrigger.refresh();
+        finishBoot();
       }
 
       async function start() {
@@ -101,11 +103,14 @@ export default function LandingHero({ canvas }) {
         observer.observe(hero);
         observer.observe(canvas.current);
         gsap.ticker.add(tick);
+        finishBoot();
       }
 
       start().catch(fallBack);
       return stop;
     });
+
+    motion.add('(prefers-reduced-motion: reduce)', finishBoot);
 
     return () => motion.revert();
   }, [canvas]);
