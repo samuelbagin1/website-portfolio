@@ -6,6 +6,7 @@ import App from './App';
 import Contact from './Contact';
 import Portfolio from './Portfolio';
 import Skills from './Skills';
+import Book from './Book';
 import NotFound from './NotFound';
 
 import Develop from './subpages/Develop'
@@ -68,6 +69,11 @@ const router = createBrowserRouter([
   {
     path: "/portfolio/video",
     element: <Video />,
+  },
+
+  {
+    path: "/kniha",
+    element: <Book />,
   },
 
   {
