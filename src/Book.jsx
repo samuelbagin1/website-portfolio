@@ -39,7 +39,7 @@ export default function Book() {
           className="mb-8 h-auto w-full max-w-[18rem] rounded-lg shadow-lg"
         />
 
-        <Action href="/src/assets/beyondgoodandevil.pdf" download direction={null}>
+        <Action href="/public/asset/beyondgoodandevil.pdf" download direction={null}>
           <Download aria-hidden="true" size={16} />
           Stiahnuť knihu
         </Action>
