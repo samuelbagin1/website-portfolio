@@ -2,6 +2,7 @@ import { Download } from 'lucide-react';
 import Seo from './components/Seo';
 import Action from './components/Action';
 import SitePage, { PageIntro } from './components/SitePage';
+import cover from './assets/beyond-good-and-evil-cover.png';
 
 // Reached only through a QR code: nothing links here and search engines are told to skip it.
 const seo = (
@@ -29,6 +30,14 @@ export default function Book() {
       <div lang="sk">
         <PageIntro label="Friedrich Nietzsche" title="Beyond Good and Evil">
         </PageIntro>
+
+        <img
+          src={cover}
+          width="296"
+          height="447"
+          alt="Ukážka obálky knihy Beyond Good and Evil od Friedricha Nietzscheho"
+          className="mb-8 h-auto w-full max-w-[18rem] rounded-lg shadow-lg"
+        />
 
         <Action href="/src/assets/beyondgoodandevil.pdf" download direction={null}>
           <Download aria-hidden="true" size={16} />
